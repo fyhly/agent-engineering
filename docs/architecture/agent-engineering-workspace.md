@@ -122,6 +122,8 @@ Agent 始终从 Workspace 根目录工作，获得整个微服务系统的全局
 
 当前框架不要求额外实现一个复杂的独立 Agent 平台或新的 Web 管理系统。
 
+实现形态固定为 Workspace 文件、Codex / Agent、Workflow、Policy、Role、Template、Skill 和必要的 Skill 内脚本；不新增常驻 Agent 服务、控制平面、独立数据库、调度平台或 Web UI。
+
 当前设计重点是：
 
 - Workspace；
@@ -153,6 +155,8 @@ Codex / Agent 从 Workspace 根目录运行并按照 `AGENTS.md` 和 `.agents/` 
 - Skill 所需脚本放入 Skill 自身目录；
 - Agent 产物模板位于 `.agents/templates/`；
 - 完成标准和 Gate 位于 `.agents/policies/`。
+
+首次实现上述 Workspace 机制属于 Bootstrap。Bootstrap 不要求先调用尚未实现的 Work Item、Issue、Plan 自动化或服务 Worktree，但只能修改 Workspace 自身内容，不得修改 `repos/<service>/` 业务代码，也不豁免测试、Review、真实性和 Architecture Conformance Review。机制可用后，普通研发工作恢复完整 Work Item 流程。
 
 ---
 
@@ -230,6 +234,7 @@ workspace/
 │   ├── requirement.md
 │   ├── bug.md
 │   ├── incident.md
+│   ├── documentation.md
 │   ├── planning.md
 │   ├── development.md
 │   ├── troubleshooting.md
@@ -250,6 +255,7 @@ workspace/
 │   ├── deployment.md
 │   ├── rollback.md
 │   ├── production-safety.md
+│   ├── documentation.md
 │   ├── definition-of-ready.md
 │   ├── definition-of-done.md
 │   └── environment-gates.md
@@ -261,6 +267,7 @@ workspace/
 │   ├── developer.md
 │   ├── debugger.md
 │   ├── tester.md
+│   ├── documenter.md
 │   └── reviewer.md
 │
 ├── templates/
@@ -282,6 +289,7 @@ workspace/
     ├── testing/
     ├── diagnostics/
     ├── architecture/
+    ├── documentation/
     ├── infrastructure/
     └── delivery/
 ```
@@ -404,6 +412,17 @@ Workflow 不负责实现具体命令。
 - Unit / Integration / Contract / E2E / Regression / Scenario Test；
 - Environment Verification。
 
+### Documenter
+
+负责：
+
+- 内容分类；
+- 定位现有 Source of Truth；
+- 优先维护已有文档；
+- 检查关联文档；
+- 一致性 Review；
+- 发现新信息与已批准设计冲突时进入 `ASK_HUMAN`，不得静默覆盖。
+
 ### Reviewer
 
 负责：
@@ -479,6 +498,8 @@ docs/
 ├── runbooks/
 └── postmortems/
 ```
+
+Incident 的完整事故复盘正文位于 `work/incidents/<id>/postmortem.md`。`docs/postmortems/` 只保存跨 Incident 的长期工程知识、模式、索引和相关 Runbook 链接，不自动复制同一篇复盘正文。
 
 ---
 
@@ -776,7 +797,7 @@ work/requirements/REQ-001-member-points/
 - 测试策略；
 - 发布顺序。
 
-### `plans/ISSUE-xxx.md`
+### `plans/<issue-id>-<service>.md`
 
 保存某个服务级 Issue 的详细 Implementation Plan。
 
@@ -845,6 +866,8 @@ work/incidents/INC-007-payment-failure/
 └── postmortem.md
 ```
 
+其中 `postmortem.md` 是该 Incident 事故复盘正文的 Source of Truth。
+
 Incident 的核心区别：
 
 > 先恢复服务，再进行永久修复。
@@ -887,12 +910,7 @@ RESOLVED
 POSTMORTEM（严重事故）
 ```
 
-Incident 可以产生后续：
-
-- Bug；
-- Tech Debt；
-- Monitoring Improvement；
-- Architecture Improvement。
+Incident 后续事项仍只能按实际性质映射为 Requirement、Bug、Incident、Tech Debt 或 Maintenance，不新增 Monitoring Improvement、Architecture Improvement 等 Work Item Type。
 
 ---
 
@@ -1069,6 +1087,8 @@ A
 
 Requirement 跨多个微服务时，一个 Requirement 应拆成多个服务级 Issue。
 
+同一 Work Item 可以针对同一个 Service 拆出多个独立 Issue。每个 Issue 一一对应自己的 Plan、Branch、Worktree 和 PR。
+
 例如：
 
 ```text
@@ -1154,6 +1174,8 @@ repos/
 
 这不是 Monorepo。
 
+Workspace 不使用 Git Submodule 管理 `repos/` 或 `worktrees/`。`repos/<service>/` 是独立 Clone；外层 Workspace Git 不跟踪其中代码，也不把服务仓库登记为 gitlink。
+
 模型是：
 
 ```text
@@ -1200,8 +1222,9 @@ Agent 使用它：
 ```text
 worktrees/
 └── REQ-001/
-    ├── order-service/
-    └── points-service/
+    ├── ISSUE-001-order-service/
+    ├── ISSUE-002-order-service/
+    └── ISSUE-003-points-service/
 ```
 
 例如：
@@ -1211,12 +1234,26 @@ repos/order-service
     ↓
 基准 main
 
-worktrees/REQ-001/order-service
+worktrees/REQ-001/ISSUE-001-order-service
     ↓
-feature/REQ-001-order-points
+feature/REQ-001-ISSUE-001-order-service
 ```
 
-并行 Agent 使用独立 Worktree。
+最小开发隔离单元是 Issue：
+
+```text
+Issue
+↓
+Plan
+↓
+Branch
+↓
+Worktree
+↓
+PR
+```
+
+同一 Work Item 可以针对同一 Service 拆出多个 Issue。每个 Issue 必须拥有独立 Plan、Branch、Worktree 和 PR；并行 Issue 不得共享可写 Worktree。
 
 ---
 
@@ -1238,11 +1275,11 @@ feature/REQ-001-order-points
 Branch 示例：
 
 ```text
-feature/REQ-001-order-points
-fix/BUG-023-order-duplicate
-hotfix/INC-007-payment-failure
-refactor/TECH-015-cache-layer
-chore/MAINT-003-java-upgrade
+feature/REQ-001-ISSUE-001-order-service
+fix/BUG-023-ISSUE-001-order-service
+hotfix/INC-007-ISSUE-001-payment-service
+refactor/TECH-015-ISSUE-001-cache-service
+chore/MAINT-003-ISSUE-001-order-service
 ```
 
 ---
@@ -1479,6 +1516,10 @@ Re-review
 
 直到无 Blocking Finding。
 
+PR 必须在 CI 和 Review 均通过后 Merge。后续构建使用实际进入目标默认分支的最终 Source Commit，而不是 PR Head 的临时 Commit。
+
+Local 和 PR CI 阶段出现的 Build 是验证构建，不产生可向环境推进的权威 Artifact。
+
 ---
 
 # 32. CI Loop
@@ -1646,9 +1687,17 @@ DONE
 一个服务版本应：
 
 ```text
-Source Commit
+PR
 ↓
-Build
+CI
+↓
+Review
+↓
+Merge
+↓
+目标默认分支最终 Source Commit
+↓
+Build Once
 ↓
 Artifact
 ↓
@@ -1670,6 +1719,8 @@ Production build C
 然后认为它们是同一版本。
 
 环境推进的是同一个已经验证过的 Artifact。
+
+Release Manifest 必须记录目标默认分支、最终 Source Commit、Artifact ID 和 Digest。任何新 Commit 都产生新 Artifact，旧 Artifact 的环境验证不得自动继承。
 
 ---
 
@@ -1717,6 +1768,7 @@ release/
 - Work Item；
 - 涉及服务；
 - 每个服务 Commit / Artifact；
+- 目标默认分支、Merge 后最终 Source Commit 和 Artifact Digest；
 - 发布顺序；
 - 当前环境状态。
 
@@ -1745,11 +1797,7 @@ release/
 
 # 41. Incident 与环境流程
 
-Incident 可能需要更快推进，但不得由 Agent 随意跳 Gate。
-
-如果项目需要 Emergency Release，必须由明确的 Incident / Production Policy 规定允许缩短哪些 Gate。
-
-Agent 不得因为“这是线上问题”就自行绕过全部测试和审批。
+当前没有 Emergency Release 快捷流程。在明确的 Emergency Policy 获得批准并实现前，Incident 必须经过现有 Testing、CI、Review、Environment Gate 和 Production Approval，不得因为“这是线上问题”自行绕过测试和审批。
 
 ---
 
@@ -1781,6 +1829,7 @@ Skill 分类建议：
 ├── testing/
 ├── diagnostics/
 ├── architecture/
+├── documentation/
 ├── infrastructure/
 └── delivery/
 ```
@@ -1946,6 +1995,61 @@ repos/payment-service/
 Service Skill 描述服务特殊能力。
 
 不要维护重复实现的同名 Skill 覆盖关系。
+
+---
+
+# 51.1 Documentation Maintenance
+
+当用户表达“记录、沉淀、保存到文档、更新项目知识”等意图时，Agent 自行执行：
+
+```text
+Classify Content
+↓
+Find Existing Source of Truth
+↓
+Prefer Updating Existing Document
+↓
+Update
+↓
+Check Related Documents
+↓
+Consistency Review
+↓
+Commit
+```
+
+Documentation Policy 固定路由：
+
+| 内容 | Source of Truth |
+|---|---|
+| 系统事实 | `docs/system/` |
+| 总体架构 | `docs/architecture/` |
+| 详细设计 | `docs/design/` |
+| 讨论方案 | `docs/rfcs/` |
+| 重要技术决策 | `docs/adr/` |
+| 测试规范 | `docs/testing/` |
+| 运维操作 | `docs/runbooks/` |
+| Work Item | `work/<type>/<id>/` |
+| 单服务内部知识 | `repos/<service>/docs/`，实际修改在对应 Issue Worktree 中完成 |
+
+已有 Source of Truth 时必须优先更新，不得为了维护方便创建重复 Markdown。新信息与现有设计冲突时进入 `ASK_HUMAN`，不得静默覆盖。
+
+Documentation Skills 位于：
+
+```text
+.agents/skills/documentation/
+├── find-document/
+├── maintain-docs/
+└── consistency-check/
+```
+
+协议入口还包括：
+
+```text
+.agents/workflows/documentation.md
+.agents/policies/documentation.md
+.agents/roles/documenter.md
+```
 
 ---
 
@@ -2190,7 +2294,7 @@ Work Item 只有在适用条件全部满足时才算完成：
 
 ### 当前实际开发修改
 
-`worktrees/<work-item>/<service>/`
+`worktrees/<work-item>/<issue>-<service>/`
 
 任何系统文档与真实代码冲突时：
 
@@ -2313,11 +2417,12 @@ Agent 负责尽可能多的工程执行。
           ┌──────── Service Issues ────────┐
           │               │                │
           ↓               ↓                ↓
-      Worktree         Worktree         Worktree
+    Issue Worktree   Issue Worktree   Issue Worktree
           │               │                │
       Developer        Developer        Developer
           │               │                │
-      Code + Test      Code + Test      Code + Test
+    Code + Test +    Code + Test +    Code + Test +
+   Local Verify     Local Verify     Local Verify
           │               │                │
           └───────────────┬────────────────┘
                           ↓
@@ -2325,7 +2430,13 @@ Agent 负责尽可能多的工程执行。
                           ↓
                         Review
                           ↓
-                        Local
+                         Merge
+                          ↓
+             Default Branch Final Source Commit
+                          ↓
+                      Build Once
+                          ↓
+                 Immutable Artifact
                           ↓
                         Daily
                           ↓
@@ -2351,18 +2462,27 @@ Codex 或其他 Agent 实现本框架时，必须在完成前进行 Architecture
 - 顶层目录是否符合本文档；
 - 是否错误新增已排除目录；
 - `.agents/` 是否严格采用 Workflow / Policy / Role / Template / Skill；
+- 是否包含 Documentation Workflow / Policy / Documenter Role 和文档一致性检查；
 - System Knowledge 是否位于 `docs/system/`；
 - ADR 是否位于 `docs/adr/`；
 - Issue / Plan / Release 是否位于对应 Work Item；
 - `repos/` 是否保持 Multi-Repo；
+- `repos/` 和 `worktrees/` 是否未使用 Git Submodule；
 - 是否禁止直接在 `repos/` 做 Work Item 开发；
 - `worktrees/` 是否作为施工区；
+- 同一 Work Item / Service 的多个 Issue 是否拥有独立 Plan、Branch、Worktree 和 PR；
 - Requirement / Bug / Incident 是否具有不同 Workflow；
 - 是否包含自动 Issue / Plan 生成逻辑；
+- 是否仍然只有 Requirement / Bug / Incident / Tech Debt / Maintenance 五类 Work Item；
 - 是否实现 Human Clarification / Decision 边界；
 - 是否包含 Test / Troubleshooting / CI / Review Loop；
 - 是否支持 Local / Daily / Staging / Production；
 - Production 是否默认人工批准；
+- Incident 是否不存在未批准的 Emergency 快捷 Gate；
+- Incident Postmortem 正文是否未在 `docs/postmortems/` 重复维护；
+- Artifact 是否由 Merge 后进入目标默认分支的最终 Source Commit 构建一次并按同一 Digest 推进；
+- Bootstrap 是否仅用于首次 Workspace 机制建设；
+- Documentation Maintenance 是否先查找并优先更新现有 Source of Truth，冲突时进入 `ASK_HUMAN`；
 - Skill 内部是否可以自带 scripts；
 - 是否避免伪造尚未接入的外部系统能力。
 

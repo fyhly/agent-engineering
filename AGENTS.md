@@ -22,6 +22,20 @@
 
 如果实现与设计基线存在冲突，必须停止相关实现并向用户说明冲突，而不是自行选择另一套架构。
 
+### Bootstrap 例外
+
+首次建立 Agent Engineering Workspace 自身机制属于 Bootstrap。
+
+Bootstrap 不要求先调用尚未实现的 Work Item、Issue、Plan 自动化或服务 Worktree，但必须：
+
+- 仅修改 Workspace 根规则、`.agents/`、`docs/`、`work/`，以及 `repos/` / `worktrees/` 的 Workspace 说明文件和必要 Skill；
+- 不修改 `repos/<service>/` 中的业务代码；
+- 使用独立 Bootstrap Branch；
+- 完成测试、Self Review、独立 Review 和 Architecture Conformance Review；
+- 对未连接的外部系统如实报告 `NOT_CONFIGURED` 或 `BLOCKED`。
+
+Workspace 机制可用后，普通研发工作恢复完整 Work Item 流程。
+
 ---
 
 ## 2. Agent 工作规则
@@ -133,6 +147,8 @@ Issue 和 Plan 必须归属于对应 Work Item。
 - 服务内部文档；
 - 服务内部测试。
 
+Workspace 不使用 Git Submodule 管理 `repos/` 或 `worktrees/`。`repos/<service>/` 是独立 Clone；外层 Workspace Git 不跟踪其中的服务代码，也不把它登记为 gitlink。
+
 `repos/` 的主要职责是：
 
 - 为 Agent 提供整个系统的真实代码视图；
@@ -143,9 +159,11 @@ Issue 和 Plan 必须归属于对应 Work Item。
 
 实际开发必须使用：
 
-`worktrees/<work-item-id>/<service>/`
+`worktrees/<work-item-id>/<issue-id>-<service>/`
 
-每个需要修改的服务使用独立 Branch + Git Worktree。
+最小开发隔离单元是 Issue。每个 Issue 必须拥有一一对应的 Plan、Branch、Git Worktree 和 PR。
+
+同一 Work Item 可以针对同一个 Service 拆出多个独立 Issue；它们不得共享 Branch、Worktree 或 PR。
 
 并行 Agent 不得共享同一个可写 Working Tree。
 
@@ -236,7 +254,7 @@ Agent 不得把普通工程细节全部抛给用户。
 
 达到 Definition of Ready 后：
 
-1. 为受影响服务创建 Branch + Worktree。
+1. 为每个待实现 Issue 创建独立 Branch + Worktree。
 2. 在 Worktree 中实现代码。
 3. 同步编写或更新测试。
 4. 运行相关测试。
@@ -246,7 +264,8 @@ Agent 不得把普通工程细节全部抛给用户。
 8. 进入 CI Loop。
 9. CI 通过后进入 Reviewer Agent Review。
 10. Review 有 Blocking 问题时修复并重新测试、CI、Review。
-11. 全部通过后进入环境推进流程。
+11. CI 和 Review 通过后 Merge，并以进入目标默认分支的最终 Source Commit 执行一次权威 Artifact Build。
+12. 全部通过后进入环境推进流程。
 
 Task 的完成定义必须包含 Implementation + Tests。
 
@@ -346,6 +365,8 @@ CI 未通过时不得进入后续发布流程。
 - Lint；
 - 本地相关验证。
 
+Local 和 PR CI 中的 Build 是验证构建，不是可向环境推进的权威 Artifact；权威 Artifact 只在 Merge 后从目标默认分支最终 Source Commit 构建一次。
+
 ### Daily
 
 用于：
@@ -379,6 +400,12 @@ Production 部署本身可以自动执行，但部署授权默认由人完成。
 
 `Build Once → Promote Same Artifact`
 
+权威构建顺序固定为：
+
+`PR → CI → Review → Merge → 目标默认分支最终 Source Commit → Build Once → Artifact`
+
+Daily、Staging、Production 只推进该 Artifact 的同一 Digest。
+
 不得在 Daily、Staging、Production 分别重新构建不同产物后宣称它们等价。
 
 ---
@@ -405,7 +432,9 @@ Detection
 
 严重 Incident 完成后应根据规则生成 Postmortem。
 
-Incident 可以进一步产生 Bug、Tech Debt、Monitoring Improvement 等后续 Work Item。
+Incident 后续工作仍只能映射为 Requirement、Bug、Incident、Tech Debt 或 Maintenance，不新增 Monitoring Improvement、Architecture Improvement 等 Work Item Type。
+
+当前没有 Emergency Release 快捷流程。在明确 Policy 获得批准并实现前，Incident 必须经过现有测试、CI、Review、环境 Gate 和 Production Approval。
 
 ---
 
@@ -445,7 +474,31 @@ Skill 与其他概念边界：
 
 ---
 
-## 14. 文档与 ADR
+## 14. Documentation Maintenance
+
+当用户表达“记录、沉淀、保存到文档、更新项目知识”等意图时，Agent 必须进入 Documentation Workflow：
+
+`Classify Content → Find Existing Source of Truth → Prefer Updating Existing Document → Update → Check Related Documents → Consistency Review → Commit`
+
+文档路由固定为：
+
+- 系统事实 → `docs/system/`
+- 总体架构 → `docs/architecture/`
+- 详细设计 → `docs/design/`
+- 讨论方案 → `docs/rfcs/`
+- 重要技术决策 → `docs/adr/`
+- 测试规范 → `docs/testing/`
+- 运维操作 → `docs/runbooks/`
+- Work Item → `work/<type>/<id>/`
+- 单服务内部知识 → `repos/<service>/docs/`，实际修改必须在该服务 Issue Worktree 中完成
+
+已有 Source of Truth 时必须优先更新，不得为了维护方便创建重复 Markdown。新信息与现有设计冲突时必须进入 `ASK_HUMAN`，不得静默覆盖。
+
+执行入口是 `.agents/workflows/documentation.md`、`.agents/policies/documentation.md`、`.agents/roles/documenter.md` 和 `.agents/skills/documentation/`。
+
+---
+
+## 15. 文档与 ADR
 
 系统长期知识统一位于 `docs/`。
 
@@ -458,7 +511,9 @@ Skill 与其他概念边界：
 - `docs/adr/`：已经确定的重要跨服务 / Workspace 技术决策。
 - `docs/testing/`：全局测试策略和规范。
 - `docs/runbooks/`：运维、部署、回滚等操作手册。
-- `docs/postmortems/`：重大事故复盘。
+- `docs/postmortems/`：跨 Incident 的长期工程知识、模式和索引；不得自动复制 Incident 的复盘正文。
+
+Incident 的事故复盘正文唯一位于 `work/incidents/<id>/postmortem.md`。
 
 只影响单个服务内部的 ADR，可以位于：
 
@@ -474,7 +529,7 @@ ADR 不应通过直接改写旧 Decision 的方式覆盖历史。
 
 ---
 
-## 15. 完成规则
+## 16. 完成规则
 
 不得因为“代码已经写完”就宣布 Work Item 完成。
 
