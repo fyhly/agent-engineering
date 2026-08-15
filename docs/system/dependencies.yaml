@@ -1,8 +1,2 @@
 schema_version: 1
-dependencies:
-  man-claw-server:
-    sync:
-      - manbot
-  man-test:
-    sync:
-      - man-claw-server
+dependencies: {}
