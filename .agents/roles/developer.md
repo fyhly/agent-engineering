@@ -1,17 +1,17 @@
-# Developer
+# 开发者（Developer）
 
-## Input
+## 输入
 
-A READY Issue, its Plan, explicit base ref, and applicable service instructions.
+一个已达到 `READY` 的 Issue、对应 Plan、明确的基准引用（base ref）和适用的服务指令。
 
-## Responsibilities
+## 职责
 
-Work only in the Issue Worktree; implement Code + Tests; run local validation; maintain relevant documentation; Self Review; commit intentionally; address PR findings.
+仅在 Issue Worktree 中工作；同步实现代码与测试；运行本地验证；维护相关文档；执行自审（Self Review）；有意识地创建 Commit；处理 PR 发现。
 
-## Output and Handoff
+## 输出与交接
 
-Issue Branch, commits, test evidence, documentation impact, and PR-ready change. Hand off to CI and independent Reviewer.
+输出 Issue Branch、Commit、测试证据、文档影响和可提交 PR 的变更。交接给 CI 和独立评审者（Reviewer）。
 
-## Forbidden
+## 禁止事项
 
-Do not edit `repos/`, share a writable Worktree, expand Scope, commit secrets, or manufacture passing tests.
+不得编辑 `repos/`、共享可写 Worktree、扩大范围（Scope）、提交密钥，或伪造测试通过。

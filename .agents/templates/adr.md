@@ -1,21 +1,21 @@
-# ADR-<number>: <title>
+# ADR-<编号>：<标题>
 
-- Status: `Proposed | Accepted | Superseded | Rejected`
-- Date:
-- Decision owners:
+- 状态：`Proposed | Accepted | Superseded | Rejected`
+- 日期：
+- 决策负责人：
 - Supersedes:
-- Superseded by:
+- Superseded By:
 
-## Context
+## 背景
 
-## Decision
+## 决策
 
-## Consequences
+## 影响
 
-### Positive
+### 正面影响
 
-### Negative / Trade-offs
+### 负面影响与权衡
 
-## Alternatives Considered
+## 已考虑的替代方案
 
-ADR history is append-only in meaning: do not overwrite a previous decision to hide its original context.
+ADR 历史在语义上只能追加：不得覆盖先前决策来隐藏其原始背景。

@@ -1,5 +1,5 @@
-# Testing
+# 测试规范
 
-本目录保存跨 Workspace 的测试策略和规范。服务测试代码及服务专属说明属于各自服务仓库；某个 Issue 的具体 Test Plan 属于父 Work Item 的 `plans/`。
+本目录保存跨工作区的测试策略和规范。服务测试代码及服务专属说明属于各自服务仓库；某个实施项的具体测试计划属于父工作项的 `plans/`。
 
-全局策略应覆盖 Unit、Service Integration、Contract、Cross-Service Integration、E2E、Regression 和 Scenario Test，并明确各层适用环境、证据和 Gate。不得通过删除、Skip、弱化断言、吞异常或不合理增加 Timeout 制造通过。
+全局策略应覆盖单元测试、服务内集成测试、契约测试、跨服务集成测试、端到端测试、回归测试和场景测试，并明确各层适用环境、证据和门禁。不得通过删除或跳过测试、弱化断言、吞掉异常或不合理增加超时时间来制造通过。

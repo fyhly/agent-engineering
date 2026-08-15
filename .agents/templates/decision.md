@@ -1,24 +1,24 @@
-# Decision Required: <question>
+# 需要决策：<问题>
 
-## Context and Known Facts
+## 背景与已知事实
 
-## Option A
+## 方案 A
 
-- Pros:
-- Cons:
-- Implementation impact:
+- 优点：
+- 缺点：
+- 实施影响：
 
-## Option B
+## 方案 B
 
-- Pros:
-- Cons:
-- Implementation impact:
+- 优点：
+- 缺点：
+- 实施影响：
 
-## Recommendation and Reason
+## 建议及理由
 
-## Decision
+## 决策结果
 
-- Chosen option:
-- Decided by:
-- Date:
-- Follow-up impact:
+- 选择的方案：
+- 决策人：
+- 日期：
+- 后续影响：

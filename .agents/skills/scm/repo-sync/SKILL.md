@@ -1,24 +1,19 @@
 ---
 name: repo-sync
-description: Inspect or safely synchronize one independent service baseline clone under the Workspace repos area. Use before code impact analysis or creating an Issue Worktree when the exact repository and default Branch are known.
+description: 检查或安全同步 Workspace repos 区域下的一个独立服务基准 Clone。在代码影响分析或创建 Issue Worktree 之前，且确切仓库和默认 Branch 已知时使用。
 ---
 
-# Repo Sync
+# Repo 同步
 
-Synchronize the clean baseline clone for one service under `repos/<service>/`.
-This Skill never creates a Git Submodule and never reads from or writes to
-`worktrees/`.
+同步 `repos/<service>/` 下某个服务的干净基准 Clone。此 Skill 绝不创建 Git Submodule，也绝不读取或写入 `worktrees/`。
 
-## Runtime
+## 运行时
 
-The bundled implementation requires CPython 3.9 or later and uses only the
-Python standard library plus the system `git` executable. This is an
-implementation compatibility requirement, not a Workspace architecture rule.
+随附实现要求 CPython 3.9 或更高版本，且只使用 Python 标准库和系统 `git` 可执行文件。这是实现兼容性要求，不是 Workspace 架构规则。
 
-## Interface
+## 接口
 
-Both operations require the expected repository and default branch so a wrong
-remote or branch is rejected instead of silently adopted.
+两个操作都要求提供预期仓库和默认分支，以便拒绝错误 Remote 或 Branch，而不是静默采用它们。
 
 ```bash
 python3 .agents/skills/scm/repo-sync/scripts/repo_sync.py inspect \
@@ -34,25 +29,20 @@ python3 .agents/skills/scm/repo-sync/scripts/repo_sync.py sync \
   --default-branch main
 ```
 
-`inspect` is read-only. It validates the independent repository, `origin`,
-checked-out branch, and clean working tree, then reports whether local `HEAD`
-matches the current remote-tracking ref.
+`inspect` 是只读操作。它校验独立仓库、`origin`、已检出分支和干净 Working Tree，然后报告本地 `HEAD` 是否匹配当前远程跟踪 Ref。
 
-`sync` behaves as follows:
+`sync` 按以下方式执行：
 
-1. Clone the requested default branch when `repos/<service>/` is absent.
-2. Otherwise reject a dirty tree, remote mismatch, branch mismatch, local-only
-   commits, or divergence.
-3. Fetch `origin` and fast-forward to `origin/<default-branch>`.
-4. Return `unchanged` when the clone already points at the fetched commit.
+1. `repos/<service>/` 不存在时 Clone 请求的默认分支。
+2. 否则拒绝脏 Working Tree、Remote 不匹配、Branch 不匹配、仅存在于本地的 Commit 或历史分叉。
+3. Fetch `origin` 并 Fast-forward 到 `origin/<default-branch>`。
+4. Clone 已指向 Fetch 到的 Commit 时返回 `unchanged`。
 
-The Skill never resets history, force-updates a branch, removes local content,
-or deletes a partially failed clone.
+此 Skill 绝不 Reset 历史、强制更新 Branch、移除本地内容，或删除部分失败的 Clone。
 
-## Result contract
+## 结果 Contract
 
-Every operation writes exactly one JSON object to stdout. Git output is
-captured and credential-bearing repository input is redacted from failures.
+每个操作都向标准输出写入且仅写入一个 JSON 对象。Git 输出会被捕获；失败信息中的含凭据仓库输入会被脱敏。
 
 ```json
 {
@@ -78,17 +68,17 @@ captured and credential-bearing repository input is redacted from failures.
 }
 ```
 
-| Exit | Meaning |
+| 退出码 | 含义 |
 |---:|---|
-| `0` | Valid inspection or successful/idempotent synchronization |
-| `2` | Invalid arguments, service identifier, or branch name |
-| `3` | Workspace, `repos/`, repository, or remote branch is missing |
-| `4` | Safety conflict: path escape, dirty tree, wrong remote/branch, or divergence |
-| `5` | Git is unavailable or a real clone/fetch/fast-forward/validation command failed |
+| `0` | 检查有效，或同步成功/幂等完成 |
+| `2` | 参数、服务标识符或分支名称无效 |
+| `3` | 缺少 Workspace、`repos/`、仓库或远程分支 |
+| `4` | 安全冲突：路径越界、脏 Working Tree、Remote/Branch 错误或历史分叉 |
+| `5` | Git 不可用，或真实 Clone/Fetch/Fast-forward/校验命令失败 |
 
-## Tests
+## 测试
 
-Tests use temporary local repositories and never require network access:
+测试使用临时本地仓库，绝不需要网络访问：
 
 ```bash
 python3 -B -m unittest discover \

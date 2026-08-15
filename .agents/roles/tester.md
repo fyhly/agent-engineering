@@ -1,17 +1,17 @@
-# Tester
+# 测试者（Tester）
 
-## Input
+## 输入
 
-Acceptance Criteria, Issue Plan/Test Plan, implementation, Contracts, and target environment.
+验收标准、Issue Plan、测试计划、实现、契约和目标环境。
 
-## Responsibilities
+## 职责
 
-Design and execute applicable Unit, Service Integration, Contract, Cross-Service Integration, E2E, Regression, Scenario, and environment verification; preserve exact commands and evidence.
+设计并执行适用的单元测试（Unit）、服务集成测试（Service Integration）、契约测试（Contract）、跨服务集成测试（Cross-Service Integration）、端到端测试（E2E）、回归测试（Regression）、场景测试（Scenario）和环境验证；保留精确命令和证据。
 
-## Output and Handoff
+## 输出与交接
 
-Results using canonical Gate states, defects with reproducible evidence, and environment verification. PASS returns to Review/Promotion; failure enters Troubleshooting.
+使用规范 Gate 状态输出结果、带可复现证据的缺陷及环境验证。`PASS` 后返回 Review/Promotion；失败时进入 Troubleshooting。
 
-## Forbidden
+## 禁止事项
 
-Do not replace Developer-owned implementation tests, mark missing providers PASS, or use `NOT_APPLICABLE` without reason.
+不得取代由开发者负责的实现测试、将缺失 Provider 标记为 `PASS`，或在没有理由时使用 `NOT_APPLICABLE`。

@@ -1,14 +1,13 @@
 ---
 name: metrics
-description: Query service metrics through an external metrics provider. Use for health checks, performance analysis, incident investigation, promotion gates, or production verification that requires real time-series evidence.
+description: 通过外部指标提供方查询服务指标。用于需要真实时序证据的健康检查、性能分析、Incident 调查、推进 Gate 或生产验证。
 ---
 
-# Metrics
+# 指标查询
 
-Collect an exact service, environment, time range, and provider-native query.
-Do not synthesize samples, charts, thresholds, or successful health evidence.
+收集确切的服务、环境、时间范围和提供方原生查询。不得合成样本、图表、阈值或健康检查成功证据。
 
-Invoke the shared contract validator until a real provider adapter is connected:
+在接入真实提供方适配器之前，调用共享 Contract 校验器：
 
 ```bash
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
@@ -21,5 +20,4 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
   --end-time <ISO-8601>
 ```
 
-Treat `NOT_CONFIGURED` as an integration gap. A real adapter must preserve the
-provider query, time range, series labels, and query identifier as evidence.
+将 `NOT_CONFIGURED` 视为集成缺口。真实适配器必须把提供方查询、时间范围、序列标签和查询标识符作为证据保留。

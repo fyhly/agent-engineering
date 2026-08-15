@@ -1,8 +1,8 @@
-# Coding Policy
+# 编码策略（Coding Policy）
 
-- Implement only the approved Issue Plan and preserve service-local instructions.
-- Code and Tests are one change; do not defer tests to a later task.
-- Prefer existing code, the standard library, and native project mechanisms over new abstractions or dependencies.
-- Validate trust boundaries and preserve required security/error handling.
-- Do not include unrelated refactors, generated noise, credentials, secrets, or environment-specific private data.
-- Run applicable local checks and Self Review before handoff.
+- 只实施已批准的 Issue Plan，并遵守服务自身的指令。
+- 代码与测试属于同一次变更；不得把测试推迟到后续任务。
+- 优先复用现有代码、标准库和项目原生机制，不要轻易引入新的抽象或依赖。
+- 必须验证信任边界，并保留必要的安全和错误处理。
+- 不得混入无关重构、无意义的生成内容、凭证、密钥或特定环境的私有数据。
+- 交接前必须运行适用的本地检查并完成 Self Review。

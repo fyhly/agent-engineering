@@ -34,9 +34,9 @@ class ProtocolReviewTest(unittest.TestCase):
         for path in root.glob("*.md"):
             text = path.read_text(encoding="utf-8")
             with self.subTest(workflow=path.name):
-                for heading in ("## Contract", "## Flow", "## Gate", "## Failure"):
+                for heading in ("## 契约", "## 流程", "## 门禁（Gate）", "## 失败处理"):
                     self.assertIn(heading, text)
-                for field in ("Inputs", "Roles", "Policies", "Templates", "Outputs"):
+                for field in ("输入", "角色", "策略", "模板", "输出"):
                     self.assertIn("| %s |" % field, text)
 
     def test_every_role_defines_handoff_and_forbidden_actions(self):
@@ -55,7 +55,7 @@ class ProtocolReviewTest(unittest.TestCase):
         for path in root.glob("*.md"):
             text = path.read_text(encoding="utf-8")
             with self.subTest(role=path.name):
-                for heading in ("## Input", "## Responsibilities", "## Output and Handoff", "## Forbidden"):
+                for heading in ("## 输入", "## 职责", "## 输出与交接", "## 禁止事项"):
                     self.assertIn(heading, text)
 
     def test_gate_states_and_not_applicable_reason_are_canonical(self):
@@ -69,7 +69,7 @@ class ProtocolReviewTest(unittest.TestCase):
             "NOT_APPLICABLE",
         ):
             self.assertIn(state, text)
-        self.assertIn("`NOT_APPLICABLE` requires reason", text)
+        self.assertIn("使用 `NOT_APPLICABLE` 必须记录理由", text)
 
     def test_documentation_router_and_conflict_rule_are_complete(self):
         text = self.read(".agents/policies/documentation.md")
@@ -85,7 +85,7 @@ class ProtocolReviewTest(unittest.TestCase):
             "repos/<service>/docs/",
         ):
             self.assertIn(route, text)
-        self.assertIn("Search before creating", text)
+        self.assertIn("创建前必须先搜索", text)
         self.assertIn("ASK_HUMAN", text)
 
     def test_issue_and_release_templates_encode_confirmed_model(self):
@@ -93,9 +93,9 @@ class ProtocolReviewTest(unittest.TestCase):
         release = self.read(".agents/templates/release.md")
         self.assertIn("<issue-id>-<service>.md", issue)
         self.assertIn("<issue-id>-<service>/", issue)
-        self.assertIn("same service", issue)
-        self.assertIn("PR: `NOT_EVALUATED`", issue)
-        self.assertNotIn("PR: `NOT_CONFIGURED`", issue)
+        self.assertIn("同一服务", issue)
+        self.assertIn("PR：`NOT_EVALUATED`", issue)
+        self.assertNotIn("PR：`NOT_CONFIGURED`", issue)
         for field in ("target_branch", "source_commit", "artifact_id", "artifact_digest"):
             self.assertIn(field, release)
         for name in ("manifest.yaml", "rollout.md", "verification.md"):
@@ -120,29 +120,29 @@ class ProtocolReviewTest(unittest.TestCase):
                 self.assertIn("blockers: []", text)
         release = self.read(".agents/templates/release.md")
         for heading in (
-            "## Scope and Artifact Provenance",
-            "## Service Order",
-            "## Rollback",
-            "## Production Approval",
-            "## Failures and Troubleshooting",
-            "## Production Verification",
+            "## 范围与制品来源",
+            "## 服务顺序",
+            "## 回滚",
+            "## 生产批准",
+            "## 失败与排错",
+            "## 生产验证",
         ):
             self.assertIn(heading, release)
 
     def test_work_item_primary_templates_link_without_duplicate_analysis_bodies(self):
         forbidden_sections = {
-            "requirement.md": ("## Goal", "## Scope", "## Acceptance Criteria"),
-            "bug.md": ("## Evidence", "## Reproduction", "## Investigation\n"),
-            "incident.md": ("## Investigation", "## Mitigation", "## Root Cause"),
-            "tech-debt.md": ("## Evidence", "## Risks", "## Engineering Acceptance Criteria"),
-            "maintenance.md": ("## Compatibility and Security Impact", "## Migration and Rollback"),
+            "requirement.md": ("## 目标", "## 范围", "## 验收标准", "## Goal", "## Scope", "## Acceptance Criteria"),
+            "bug.md": ("## 证据", "## 复现", "## 调查\n", "## Evidence", "## Reproduction", "## Investigation\n"),
+            "incident.md": ("## 调查", "## 缓解", "## 根因", "## Investigation", "## Mitigation", "## Root Cause"),
+            "tech-debt.md": ("## 证据", "## 风险", "## 工程验收标准", "## Evidence", "## Risks", "## Engineering Acceptance Criteria"),
+            "maintenance.md": ("## 兼容性与安全影响", "## 迁移与回滚", "## Compatibility and Security Impact", "## Migration and Rollback"),
         }
         for filename, headings in forbidden_sections.items():
             text = self.read(".agents/templates/" + filename)
             with self.subTest(template=filename):
                 for heading in headings:
                     self.assertNotIn(heading, text)
-                self.assertIn("Source of Truth", text)
+                self.assertIn("唯一事实源", text)
 
     def test_every_skill_has_triggering_frontmatter_matching_its_folder(self):
         root = WORKSPACE / ".agents" / "skills"

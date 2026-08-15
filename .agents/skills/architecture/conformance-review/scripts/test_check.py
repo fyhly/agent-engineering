@@ -26,9 +26,9 @@ class ConformanceReviewTest(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("# fixture\n", encoding="utf-8")
         (self.root / "AGENTS.md").write_text(
-            "<issue-id>-<service>\n目标默认分支最终 Source Commit\n"
-            "Documentation Maintenance\nwork/incidents/<id>/postmortem.md\n"
-            "Bootstrap\nEmergency\nGit Submodule\n",
+            "<issue-id>-<service>\n目标默认分支最终源代码提交\n"
+            "文档维护\nwork/incidents/<id>/postmortem.md\n"
+            "初始化（Bootstrap）\n紧急发布快捷流程\nGit 子模块\n",
             encoding="utf-8",
         )
         (self.root / ".gitignore").write_text(
@@ -64,6 +64,16 @@ class ConformanceReviewTest(unittest.TestCase):
         code, result = self.invoke()
         self.assertEqual(0, code, result)
         self.assertEqual("PASS", result["status"])
+
+    def test_generic_initialization_does_not_satisfy_bootstrap_semantics(self):
+        agents = self.root / "AGENTS.md"
+        agents.write_text(
+            agents.read_text(encoding="utf-8").replace("初始化（Bootstrap）", "初始化"),
+            encoding="utf-8",
+        )
+        code, result = self.invoke()
+        self.assertEqual(4, code)
+        self.assertIn("baseline_semantics", self.finding_checks(result))
 
     def test_forbidden_top_level_and_agents_contracts_fail(self):
         (self.root / "scripts").mkdir()

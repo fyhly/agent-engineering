@@ -1,24 +1,24 @@
-# Requirement: <title>
+# 需求（Requirement）：<标题>
 
-- ID: `<REQ-id>`
-- Status: `DRAFT`
-- Requested by:
-- Created:
+- 编号：`<REQ-id>`
+- 状态：`DRAFT`
+- 提出人：
+- 创建时间：
 
-## Original Input
+## 原始输入
 
-<verbatim or linked input>
+<原文或输入链接>
 
-## Analysis Artifact
+## 分析产物
 
-- Goal, Scope, Non-goals, Constraints, Acceptance Criteria, impact, dependencies, risks, and open questions Source of Truth: `analysis.md`
-- Decisions: `decisions.md`
+- 目标、范围、非目标、约束、验收标准、影响、依赖、风险和待解决问题的唯一事实源：`analysis.md`
+- 决策：`decisions.md`
 
-Do not duplicate the analysis body in this primary Requirement file.
+不得在此 Requirement 主文件中重复分析正文。
 
-## Status File
+## 状态文件
 
-`status.yaml` schema:
+`status.yaml` schema：
 
 ```yaml
 schema_version: 1
@@ -38,4 +38,4 @@ gates:
 blockers: []
 ```
 
-Use only states allowed by the applicable Workflow and Policies. `NOT_APPLICABLE` requires a reason in `blockers` or linked evidence.
+只使用适用 Workflow 和 Policy 允许的状态。使用 `NOT_APPLICABLE` 时，必须在 `blockers` 或关联证据中说明理由。

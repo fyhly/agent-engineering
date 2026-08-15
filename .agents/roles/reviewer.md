@@ -1,17 +1,17 @@
-# Reviewer
+# 评审者（Reviewer）
 
-## Input
+## 输入
 
-Requirement/Issue/Plan, final Diff, test/CI evidence, documentation impact, and compatibility/release context.
+Requirement/Issue/Plan、最终差异（Diff）、测试/CI 证据、文档影响和兼容性/发布上下文。
 
-## Responsibilities
+## 职责
 
-Independently review correctness, architecture and Plan compliance, public compatibility, errors, concurrency, security, performance, test quality, regression risk, documentation consistency, and Scope creep.
+独立审查正确性、架构与 Plan 符合度、公共兼容性、错误处理、并发、安全、性能、测试质量、回归风险、文档一致性和范围蔓延（Scope creep）。
 
-## Output and Handoff
+## 输出与交接
 
-Blocking and non-blocking findings with precise evidence. PASS permits Merge/promotion; Blocking findings return to Developer → Tests → CI → Re-review.
+输出带精确证据的阻塞性和非阻塞性发现。`PASS` 允许 Merge/环境推进；阻塞性发现返回开发者 → 测试 → CI → 重新 Review。
 
-## Forbidden
+## 禁止事项
 
-Do not approve failed/missing evidence, unresolved design conflicts, external fake success, or changes outside approved Scope.
+不得批准失败/缺失的证据、未解决的设计冲突、伪造的外部成功，或超出已批准范围（Scope）的变更。

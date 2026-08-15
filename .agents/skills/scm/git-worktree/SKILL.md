@@ -1,17 +1,17 @@
 ---
 name: git-worktree
-description: Create, inspect, or safely clean up an Issue-owned service Git Worktree. Use when an approved Issue needs its independent Branch and issue-scoped development area, or when that exact Worktree must be inspected or removed without force.
+description: 创建、检查或安全清理归属于 Issue 的服务 Git Worktree。当已批准 Issue 需要独立 Branch 和 Issue 级开发区域，或需要检查/非强制移除该确切 Worktree 时使用。
 ---
 
-# Git Worktree Skill
+# Git Worktree 管理
 
-Create, inspect, and safely clean up the Issue-owned Git Worktree for one service.
+为一个服务创建、检查并安全清理归属于 Issue 的 Git Worktree。
 
-## Runtime
+## 运行时
 
-The executable implementation supports CPython 3.9 or newer and uses only the Python standard library. This is an implementation compatibility statement, not a Workspace architecture constraint.
+可执行实现支持 CPython 3.9 或更高版本，且只使用 Python 标准库。这是实现兼容性声明，不是 Workspace 架构约束。
 
-## Interface
+## 接口
 
 ```text
 python3 scripts/worktree.py create \
@@ -30,7 +30,7 @@ python3 scripts/worktree.py cleanup \
   --work-item <id> --issue <id> --service <service>
 ```
 
-The target and Branch are derived, never supplied as arbitrary paths:
+目标路径和 Branch 均通过规则派生，绝不接受任意路径：
 
 ```text
 worktrees/<work-item>/<issue>-<service>/
@@ -42,17 +42,17 @@ TECH  -> refactor/<work-item>-<issue>-<service>
 MAINT -> chore/<work-item>-<issue>-<service>
 ```
 
-Every invocation writes exactly one JSON result to stdout. Exit codes are `0 PASS`, `2 INVALID_INPUT`, `3 MISSING_PREREQUISITE`, `4 POLICY_OR_STATE_CONFLICT`, `5 LOCAL_OPERATION_FAILED`, `20 NOT_CONFIGURED`, `21 BLOCKED`, and `22 REAL_EXTERNAL_CALL_FAILED`.
+每次调用都向标准输出写入且仅写入一个 JSON 结果。退出码为 `0 PASS`、`2 INVALID_INPUT`、`3 MISSING_PREREQUISITE`、`4 POLICY_OR_STATE_CONFLICT`、`5 LOCAL_OPERATION_FAILED`、`20 NOT_CONFIGURED`、`21 BLOCKED` 和 `22 REAL_EXTERNAL_CALL_FAILED`。
 
-## Safety and idempotency
+## 安全性与幂等性
 
-- The source must be an independent repository at `repos/<service>`; the Skill never edits service files there.
-- Identifiers, refs, resolved roots, registered Worktree metadata, Branch, top-level path, and common Git directory are verified.
-- Repeating `create` for the same valid Worktree returns `PASS/ALREADY_EXISTS`.
-- `cleanup` accepts no arbitrary path and offers no force option. It refuses locked or dirty Worktrees, including staged, unstaged, untracked, and ignored files.
-- Cleanup only calls non-force `git worktree remove`; it never deletes a Branch, runs `git clean`, prunes globally, or removes files directly.
-- Repeating cleanup after successful removal returns `PASS/ALREADY_ABSENT`. Inconsistent stale registration is preserved for diagnosis and returns a conflict.
+- 源必须是位于 `repos/<service>` 的独立仓库；Skill 绝不编辑其中的服务文件。
+- 验证标识符、Ref、解析后的根目录、已登记 Worktree 元数据、Branch、顶层路径和公共 Git 目录。
+- 对同一个有效 Worktree 重复执行 `create` 时返回 `PASS/ALREADY_EXISTS`。
+- `cleanup` 不接受任意路径，也不提供 Force 选项。遇到锁定或脏 Worktree 时拒绝执行，包括已暂存、未暂存、未跟踪和已忽略文件。
+- Cleanup 只调用非强制 `git worktree remove`；绝不删除 Branch、运行 `git clean`、执行全局 Prune 或直接移除文件。
+- 成功移除后重复执行 cleanup 时返回 `PASS/ALREADY_ABSENT`。不一致的过期登记会保留以供诊断，并返回冲突。
 
-## Boundaries
+## 边界
 
-This Skill does not create Issues or Plans, choose a base ref, push a Branch, create a PR, delete a Branch, or bypass a failed safety check.
+此 Skill 不创建 Issue 或 Plan，不选择 Base Ref，不 Push Branch，不创建 PR，不删除 Branch，也不绕过失败的安全检查。

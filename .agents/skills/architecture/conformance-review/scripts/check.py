@@ -379,12 +379,12 @@ def check_baseline_semantics(workspace, findings, passed):
     combined = read_text(agents_path) + "\n" + read_text(architecture_path)
     required = {
         "Issue-level Worktree": "<issue-id>-<service>",
-        "Build Once": "目标默认分支最终 Source Commit",
-        "Documentation Maintenance": "Documentation Maintenance",
+        "Build Once": "目标默认分支最终源代码提交",
+        "Documentation Maintenance": "文档维护",
         "Postmortem ownership": "work/incidents/<id>/postmortem.md",
-        "Bootstrap": "Bootstrap",
-        "No Emergency shortcut": "Emergency",
-        "No Submodule": "Git Submodule",
+        "Bootstrap": "初始化（Bootstrap）",
+        "No Emergency shortcut": "紧急发布快捷流程",
+        "No Submodule": "Git 子模块",
     }
     for name, token in required.items():
         if token not in combined:

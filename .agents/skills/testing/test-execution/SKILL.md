@@ -1,33 +1,33 @@
 ---
 name: test-execution
-description: Discover and run a service's real project-native build, lint, and test commands with structured evidence. Use for local Issue verification or an applicable test level; never guess commands, skip failures, or weaken tests.
+description: 发现并运行服务真实的项目原生 Build、Lint 和测试命令，同时生成结构化证据。用于本地 Issue 验证或适用测试层级；绝不猜测命令、跳过失败或弱化测试。
 ---
 
-# Test Execution
+# 测试执行
 
-## Inputs
+## 输入
 
-- Work Item and Issue IDs, service, Issue Worktree, Plan/Test Plan, and requested verification scope.
-- Optional known command with its documented source and required environment information.
+- Work Item 和 Issue ID、服务、Issue Worktree、Plan/Test Plan，以及请求的验证范围。
+- 可选的已知命令、其文档来源和必需环境信息。
 
-## Preconditions
+## 前置条件
 
-- Read `.agents/workflows/development.md` and `.agents/policies/testing.md`; use `.agents/workflows/troubleshooting.md` on failure.
-- Read applicable service `AGENTS.md`, README, build manifests, task files, and CI configuration before selecting commands.
-- Confirm required dependencies and environment are available; do not treat a missing provider as PASS.
+- 阅读 `.agents/workflows/development.md` 和 `.agents/policies/testing.md`；失败时使用 `.agents/workflows/troubleshooting.md`。
+- 选择命令前，阅读适用服务的 `AGENTS.md`、README、构建 Manifest、任务文件和 CI 配置。
+- 确认必需依赖和环境可用；不得把缺少提供方视为 PASS。
 
-## Steps
+## 步骤
 
-1. Discover commands from existing project instructions, build files, package scripts, or CI; record the source for each command.
-2. Map the Issue Test Plan to applicable Build, Lint, Unit, Service Integration, Contract, Cross-Service Integration, E2E, Regression, and Scenario checks.
-3. Run the smallest relevant check first from the Issue Worktree, then expand by layer only as required by the Plan and Policy.
-4. Capture each exact command, working directory, test level, exit code, relevant output, and produced evidence.
-5. On failure, preserve the first actionable error and hand off to `diagnostics/troubleshooting`; do not alter tests to continue.
-6. Record `NOT_APPLICABLE` only with the checked scope and explicit reason.
+1. 从既有项目指令、构建文件、Package Script 或 CI 中发现命令；记录每条命令的来源。
+2. 将 Issue Test Plan 映射到适用的 Build、Lint、Unit、Service Integration、Contract、Cross-Service Integration、E2E、Regression 和 Scenario 检查。
+3. 先在 Issue Worktree 中运行最小相关检查，再仅按 Plan 和 Policy 要求逐层扩大范围。
+4. 捕获每条确切命令、工作目录、测试层级、退出码、相关输出和产出证据。
+5. 失败时保留第一处可操作错误，并交给 `diagnostics/troubleshooting`；不得修改测试以继续推进。
+6. 只有同时记录已检查范围和明确理由时，才使用 `NOT_APPLICABLE`。
 
-## Structured Output
+## 结构化输出
 
-Return one mapping with:
+返回一个包含以下字段的映射：
 
 ```yaml
 status: PASS | FAIL | BLOCKED | NOT_APPLICABLE
@@ -46,15 +46,15 @@ not_applicable: [{level: string, reason: string}]
 next_action: string
 ```
 
-## Failure and ASK_HUMAN
+## 失败与 ASK_HUMAN
 
-- Return `BLOCKED` when no authoritative command can be found or required dependencies, credentials, services, or environments are unavailable.
-- Return `FAIL` for any genuine failing command and route it to Troubleshooting with exact evidence.
-- Enter `ASK_HUMAN` when expected behavior or Acceptance Criteria are ambiguous, not merely because a test failed.
+- 找不到权威命令，或必需依赖、凭据、服务或环境不可用时，返回 `BLOCKED`。
+- 任何真实命令失败时返回 `FAIL`，并携带确切证据交给 Troubleshooting。
+- 预期行为或验收标准含糊时进入 `ASK_HUMAN`；不得仅因测试失败就询问用户。
 
-## Boundaries
+## 边界
 
-- Do not invent or wrap service commands, accept snapshots, rewrite source/tests, install dependencies, or change environment configuration without authorization.
-- Never delete or skip failures, weaken assertions, hide errors, swallow exceptions, or inflate timeouts to obtain PASS.
-- Do not report external or unavailable checks as executed.
-- Permit only ordinary ignored test/build artifacts; report unexpected tracked-file changes as failure evidence.
+- 未经授权，不得编造或包装服务命令、接受 Snapshot、重写源码/测试、安装依赖或更改环境配置。
+- 绝不得删除或跳过失败、弱化断言、隐藏错误、吞掉异常，或扩大 Timeout 以获得 PASS。
+- 不得把外部或不可用检查报告为已执行。
+- 只允许常规且被忽略的测试/构建产物；将意外的已跟踪文件变更作为失败证据报告。

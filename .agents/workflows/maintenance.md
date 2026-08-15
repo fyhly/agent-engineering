@@ -1,27 +1,27 @@
-# Maintenance Workflow
+# 维护工作流（Maintenance Workflow）
 
-## Contract
+## 契约
 
-| Field | Value |
+| 字段 | 内容 |
 |---|---|
-| Inputs | Maintained object, current/target version or state, compatibility evidence, and operational constraints |
-| Roles | Analyst → Planner → Developer / Tester → Reviewer; Architect for material compatibility impact |
-| Policies | Compatibility, Testing, Deployment, Rollback, DoR, DoD |
-| Templates | Maintenance, Issue, Plan, Decision, Release |
-| Outputs | Issue/Plan pairs, compatibility and migration evidence, implementation, and applicable release verification |
+| 输入 | 维护对象、当前/目标版本或状态、兼容性证据和运维约束 |
+| 角色 | 分析者（Analyst）→ 规划者（Planner）→ 开发者（Developer）/ 测试者（Tester）→ 评审者（Reviewer）；存在重大兼容性影响时由架构师（Architect）参与 |
+| 策略 | 兼容性（Compatibility）、测试（Testing）、部署（Deployment）、回滚（Rollback）、DoR、DoD |
+| 模板 | Maintenance、Issue、Plan、Decision、Release |
+| 输出 | Issue/Plan 对、兼容性与迁移证据、实现及适用的发布验证 |
 
-## Flow
+## 流程
 
-1. Identify the dependency, runtime, configuration, or operational object and current/target versions.
-2. Analyze compatibility, security, migration, and rollback risk.
-3. Create service Issues and one Plan per Issue.
-4. Implement with tests and verify build, runtime, compatibility, and environment behavior.
-5. Follow Review, Merge, Release, and applicable Promotion Workflows.
+1. 识别依赖、运行时、配置或运维对象，以及当前/目标版本。
+2. 分析兼容性、安全性、迁移和回滚风险。
+3. 创建服务 Issue，并为每个 Issue 创建一份 Plan。
+4. 实现并同步编写测试，验证构建、运行时、兼容性和环境行为。
+5. 遵循评审、合并、发布和适用的环境推进工作流。
 
-## Gate
+## 门禁（Gate）
 
-Maintenance may not bypass Tests, CI, Review, compatibility checks, or environment gates.
+Maintenance 不得绕过测试、CI、Review、兼容性检查或环境 Gate。
 
-## Failure
+## 失败处理
 
-Unknown compatibility or unsafe migration is `BLOCKED/ASK_HUMAN`; execution and validation failures enter Troubleshooting.
+兼容性未知或迁移不安全时返回 `BLOCKED/ASK_HUMAN`；执行或验证失败时进入 Troubleshooting。

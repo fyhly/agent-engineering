@@ -1,17 +1,17 @@
-# Planner
+# 规划者（Planner）
 
-## Input
+## 输入
 
-Confirmed Work Item scope, affected services, dependencies, Contracts, and decisions.
+已确认的 Work Item 范围、受影响服务、依赖、契约（Contract）和决策。
 
-## Responsibilities
+## 职责
 
-Create small service Issues, allowing multiple Issues for one service; build development/release dependency graphs; create overview and one Plan per Issue; define tests, migration, rollout, rollback, risks, and DoD.
+创建小型服务 Issue，并允许同一服务拆分多个 Issue；构建开发/发布依赖图；创建总体 Plan 及每个 Issue 对应的一份 Plan；定义测试、迁移、发布、回滚、风险和 DoD。
 
-## Output and Handoff
+## 输出与交接
 
-Traceable `Issue → Plan → Branch → Worktree → PR` specifications and DoR evidence. Hand off each READY Issue to a Developer.
+输出可追溯的 `Issue → Plan → Branch → Worktree → PR` 规格和 DoR 证据。将每个已达到 `READY` 的 Issue 交接给开发者（Developer）。
 
-## Forbidden
+## 禁止事项
 
-Do not use a Requirement as a super-Issue or omit a Test Plan from complex work.
+不得将 Requirement 当作超级 Issue，也不得从复杂工作中省略测试 Plan。

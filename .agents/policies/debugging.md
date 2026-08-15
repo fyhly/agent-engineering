@@ -1,7 +1,7 @@
-# Debugging Policy
+# 调试策略（Debugging Policy）
 
-On failure, capture the exact command and relevant output, identify the first actionable error, reproduce, minimize, classify, and test one explicit root-cause hypothesis at a time. Check environment, dependencies, and recent changes before editing.
+失败时，先记录原始命令和相关输出，找到第一处可采取行动的错误，再复现、缩小范围、分类，并且每次只验证一个明确的根因假设。修改前应检查环境、依赖和最近的变更。
 
-After the fix, verify the original failure first, then related unit/module/integration/full checks. A Regression Test is preferred for Bug/Incident repair and must fail before the fix when feasible.
+修复后，先验证原始失败，再运行相关的单元、模块、集成和必要的完整检查。修复 Bug / Incident 时应优先添加 Regression Test；可行时，必须证明该测试在修复前会失败。
 
-Do not make multiple unrelated changes hoping for a pass. The default budget is three meaningful hypotheses or fix attempts for one root cause; exhaustion requires `NEEDS_DECISION` with evidence and recommendation.
+不得同时进行多项无关修改并期待碰巧通过。针对一个根因，默认调试预算为三次有意义的假设验证或修复尝试；预算耗尽后必须进入 `NEEDS_DECISION`，并提供证据和建议。

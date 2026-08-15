@@ -1,32 +1,32 @@
-# Incident Workflow
+# 事故工作流（Incident Workflow）
 
-## Contract
+## 契约
 
-| Field | Value |
+| 字段 | 内容 |
 |---|---|
-| Inputs | Detection signal, production impact, timeline, environment evidence, and known changes |
-| Roles | Analyst / Debugger for response → Architect / Planner for repair → Developer / Tester → Reviewer |
-| Policies | Production Safety, Debugging, Testing, Deployment, Rollback, Environment Gates |
-| Templates | Incident, Issue, Plan, Decision, Postmortem, Release |
-| Outputs | Triage, mitigation and stability evidence, root cause, permanent fix, release verification, and applicable Postmortem |
+| 输入 | 检测信号、生产影响、时间线、环境证据和已知变更 |
+| 角色 | 分析者（Analyst）/ 排错者（Debugger）负责响应 → 架构师（Architect）/ 规划者（Planner）负责修复方案 → 开发者（Developer）/ 测试者（Tester）→ 评审者（Reviewer） |
+| 策略 | 生产安全（Production Safety）、排错（Debugging）、测试（Testing）、部署（Deployment）、回滚（Rollback）、环境门禁（Environment Gates） |
+| 模板 | Incident、Issue、Plan、Decision、Postmortem、Release |
+| 输出 | 分诊、止血和稳定性证据、根因、永久修复、发布验证及适用的 Postmortem |
 
-## Flow
+## 流程
 
 ```text
-Detection → Triage → Impact Assessment → Investigation
-→ Mitigation (when needed) → Stable → Root Cause Analysis
-→ Fix Plan → Code + Regression Test → PR → CI → Review → Merge
-→ Release → Production Verification → Resolved → Postmortem (severe)
+检测 → 分诊 → 影响评估 → 调查
+→ 止血（必要时）→ 服务稳定 → 根因分析
+→ 修复 Plan → 代码 + 回归测试 → PR → CI → Review → Merge
+→ Release → 生产验证 → 已解决 → Postmortem（严重事故）
 ```
 
-Mitigation restores service; it does not replace permanent repair. There is no Emergency Release shortcut: existing Testing, CI, Review, environment gates, and Production Approval remain mandatory.
+止血（Mitigation）用于恢复服务，不能取代永久修复。不存在紧急发布（Emergency Release）捷径：现有测试、CI、Review、环境 Gate 和生产批准仍属必须项。
 
-The Incident's `postmortem.md` is the review body. `docs/postmortems/` may contain only long-lived cross-Incident knowledge or links, not a copied body. Follow-up work maps to one of the existing five Work Item types.
+Incident 中的 `postmortem.md` 是事故复盘正文。`docs/postmortems/` 只可包含跨 Incident 的长期知识或链接，不得复制正文。后续工作必须映射到现有五类 Work Item 之一。
 
-## Gate
+## 门禁（Gate）
 
-Service stability is proven before Root Cause work; Resolution requires permanent-fix and production evidence. Severe Incidents require the applicable Postmortem before Work Item Done.
+进入根因分析前必须证明服务已稳定；事故解决需要永久修复及生产证据。严重 Incident 必须在 Work Item 完成前产出适用的 Postmortem。
 
-## Failure
+## 失败处理
 
-Unsafe mitigation, missing authority, or unavailable production evidence is `BLOCKED/ASK_HUMAN`. Any technical or Gate failure enters Troubleshooting; no failure enables an Emergency bypass.
+不安全的止血、缺少授权或无法获取生产证据时返回 `BLOCKED/ASK_HUMAN`。任何技术或 Gate 失败都进入 Troubleshooting；任何失败都不得启用 Emergency 绕过机制。

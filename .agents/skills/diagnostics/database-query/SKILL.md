@@ -1,14 +1,13 @@
 ---
 name: database-query
-description: Execute an explicitly authorized read-only diagnostic database query through an external provider. Use when troubleshooting requires real database evidence and the database, environment, query, and read-only authorization are known.
+description: 通过外部提供方执行已明确授权的只读诊断数据库查询。在故障排查需要真实数据库证据，且数据库、环境、查询和只读授权均已明确时使用。
 ---
 
-# Database Query
+# 数据库查询
 
-Use this Skill only for diagnostic read-only queries. Never place credentials in
-arguments or evidence, and never represent a fixture as a real database result.
+仅将此 Skill 用于诊断性只读查询。绝不要把凭据放入参数或证据，也绝不要把 Fixture 表述为真实数据库结果。
 
-Invoke the shared contract validator until a real provider adapter is connected:
+在接入真实提供方适配器之前，调用共享 Contract 校验器：
 
 ```bash
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
@@ -21,6 +20,4 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
   --evidence read-only-query=<authorization-reference>
 ```
 
-Missing read-only authorization is `BLOCKED`. A complete request remains
-`NOT_CONFIGURED` until a real database adapter is connected. Any future adapter
-must separately enforce read-only execution and return a provider query ID.
+缺少只读授权时返回 `BLOCKED`。在接入真实数据库适配器之前，即使请求完整也保持 `NOT_CONFIGURED`。未来的任何适配器都必须单独强制只读执行，并返回提供方查询 ID。

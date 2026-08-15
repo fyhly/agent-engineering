@@ -1,5 +1,5 @@
-# Rollback Policy
+# 回滚策略（Rollback Policy）
 
-Every deploying Plan and Release must define triggers, owner, service order, data/migration constraints, target Artifact, and verification.
+每份涉及部署的 Plan 和 Release 都必须定义触发条件、负责人、服务顺序、数据 / Migration 约束、目标 Artifact 和验证方式。
 
-Rollback must use an identified previously valid Artifact and respect Contract/DB compatibility. Do not claim rollback success until Health, Smoke, error/metrics, and applicable business checks pass. If safe rollback is impossible or creates a material product/data risk, stop and `ASK_HUMAN`.
+Rollback 必须使用已明确且此前有效的 Artifact，并遵守 Contract / DB 兼容性。在 Health、Smoke、Error / Metrics 和适用的业务检查通过前，不得宣称回滚成功。如果无法安全回滚，或回滚会产生显著的产品 / 数据风险，必须停止并进入 `ASK_HUMAN`。

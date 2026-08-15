@@ -1,29 +1,29 @@
-# Issue: <title>
+# Issue：<标题>
 
-- ID: `<ISSUE-id>`
-- Parent Work Item: `<work-item-id>`
-- Affected Service: `<service>`
-- Status: `DRAFT`
-- Plan: `../plans/<issue-id>-<service>.md`
-- Branch: `<kind>/<work-item-id>-<issue-id>-<service>`
-- Worktree: `worktrees/<work-item-id>/<issue-id>-<service>/`
-- PR: `NOT_EVALUATED`
+- 编号：`<ISSUE-id>`
+- 父 Work Item：`<work-item-id>`
+- 受影响服务：`<service>`
+- 状态：`DRAFT`
+- Plan：`../plans/<issue-id>-<service>.md`
+- Branch：`<kind>/<work-item-id>-<issue-id>-<service>`
+- Worktree：`worktrees/<work-item-id>/<issue-id>-<service>/`
+- PR：`NOT_EVALUATED`
 
-## Goal
+## 目标
 
-## Scope
+## 范围
 
-## Non-goals
+## 非目标
 
-## Acceptance Criteria
+## 验收标准
 
-- [ ] <testable service outcome>
+- [ ] <可测试的服务结果>
 
-## Dependencies
+## 依赖
 
-- Development:
-- Release:
+- 开发依赖：
+- 发布依赖：
 
-## Notes
+## 说明
 
-The parent Work Item may contain other Issues for this same service. This Issue must keep an independent Plan, Branch, Worktree, and PR.
+父 Work Item 可以包含同一服务的其他 Issue。此 Issue 必须保持独立的 Plan、Branch、Worktree 和 PR。

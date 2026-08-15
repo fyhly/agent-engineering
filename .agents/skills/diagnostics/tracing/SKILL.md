@@ -1,14 +1,13 @@
 ---
 name: tracing
-description: Retrieve and analyze a distributed trace through an external tracing provider. Use when diagnosing cross-service latency, errors, dependency calls, or incidents from an exact trace identifier and time range.
+description: 通过外部链路追踪提供方获取并分析分布式 Trace。在根据确切 Trace ID 和时间范围诊断跨服务延迟、错误、依赖调用或 Incident 时使用。
 ---
 
-# Tracing
+# 链路追踪
 
-Require an exact trace ID, service, environment, and time range. Do not invent
-spans or infer a successful trace query from documentation.
+要求提供确切的 Trace ID、服务、环境和时间范围。不得编造 Span，也不得根据文档推断 Trace 查询成功。
 
-Invoke the shared contract validator until a real provider adapter is connected:
+在接入真实提供方适配器之前，调用共享 Contract 校验器：
 
 ```bash
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
@@ -21,5 +20,4 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
   --end-time <ISO-8601>
 ```
 
-Treat `NOT_CONFIGURED` as an integration gap. A real adapter must return the
-provider query ID and original span evidence with service and timing metadata.
+将 `NOT_CONFIGURED` 视为集成缺口。真实适配器必须返回提供方查询 ID，以及附带服务和时间元数据的原始 Span 证据。

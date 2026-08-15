@@ -1,6 +1,6 @@
-# Release Artifacts
+# 发布产物
 
-Release information belongs at `work/<type>/<id>/release/` and is created only for deploying Work Items.
+Release 信息属于 `work/<type>/<id>/release/`，且仅为需要部署的 Work Item 创建。
 
 ## `manifest.yaml`
 
@@ -24,45 +24,45 @@ gates:
 
 ## `rollout.md`
 
-Required schema:
+必需 Schema：
 
 ```text
-# Rollout: <work-item-id>
+# 发布计划：<work-item-id>
 
-## Scope and Artifact Provenance
-<target branches, final Source Commits, Artifact IDs, Digests>
+## 范围与制品来源
+<目标分支、最终源代码提交、制品 ID、摘要>
 
-## Service Order
+## 服务顺序
 | Order | Service | Artifact Digest | Dependency | Gate |
 
-## Compatibility and Migrations
-<API/Event/DB/config compatibility and exact migration order>
+## 兼容性与迁移
+<API、事件、数据库、配置的兼容性及准确迁移顺序>
 
-## Environment Plan
-<Daily, Staging, Production actions and verification>
+## 环境计划
+<Daily、Staging、Production 的操作与验证>
 
-## Rollback
-<triggers, Artifact, service/data order, owner, and verification>
+## 回滚
+<触发条件、制品、服务/数据顺序、负责人和验证方式>
 
-## Production Approval
-<human approver, timestamp, and exact Manifest identity>
+## 生产批准
+<人工批准者、时间戳和准确的 Manifest 标识>
 ```
 
 ## `verification.md`
 
-Required schema:
+必需 Schema：
 
 ```text
-# Release Verification: <work-item-id>
+# 发布验证：<work-item-id>
 
 | Environment | Service | Deployment/Run ID | Expected Digest | Observed Digest | Status | Timestamp | Evidence |
 |---|---|---|---|---|---|---|---|
 
-## Failures and Troubleshooting
-<failure evidence, diagnosis, repair/rollback, and rerun links>
+## 失败与排错
+<失败证据、诊断、修复/回滚和重新运行链接>
 
-## Production Verification
-<Health, Smoke, Metrics/Error, business verification, and stability evidence>
+## 生产验证
+<健康、冒烟、指标/错误、业务验证和稳定性证据>
 ```
 
-Every row uses a canonical Gate state. Missing real providers or IDs are `NOT_CONFIGURED`/`BLOCKED`, never PASS; `NOT_APPLICABLE` includes its reason.
+每行都使用权威 Gate 状态。缺少真实提供方或 ID 时使用 `NOT_CONFIGURED`/`BLOCKED`，绝不使用 PASS；使用 `NOT_APPLICABLE` 时必须包含理由。

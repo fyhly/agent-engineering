@@ -1,11 +1,11 @@
-# Architecture Policy
+# 架构策略（Architecture Policy）
 
-## Invariants
+## 不可变约束
 
-- The only core top-level areas are `.agents/`, `docs/`, `work/`, `repos/`, and `worktrees/`.
-- Do not create top-level `contracts/`, `scripts/`, `config/`, `releases/`, `system/`, `adr/`, or `.agents/contracts/`.
-- Do not add an independent Agent platform, daemon, control plane, database, scheduler, or Web UI.
-- System knowledge belongs in `docs/system/`; Workspace/cross-service ADRs belong in `docs/adr/`; Issue/Plan/Release belong to a Work Item.
-- Service implementation truth is in `repos/<service>/`; writable changes are in Issue worktrees.
+- 核心顶层区域只能是 `.agents/`、`docs/`、`work/`、`repos/` 和 `worktrees/`。
+- 不得创建顶层 `contracts/`、`scripts/`、`config/`、`releases/`、`system/`、`adr/` 或 `.agents/contracts/`。
+- 不得新增独立 Agent 平台、守护进程、控制平面、数据库、调度器或 Web UI。
+- 系统知识属于 `docs/system/`；工作区或跨服务 ADR 属于 `docs/adr/`；Issue、Plan 和 Release 属于具体 Work Item。
+- 服务实现事实位于 `repos/<service>/`；可写改动位于 Issue Worktree。
 
-Architecture changes require evidence and the applicable Decision/RFC/ADR process. Unresolvable conflict with the baseline is `ASK_HUMAN`. Initial Bootstrap is limited to Workspace mechanics and still requires tests, Review, truthfulness, and conformance review.
+架构变更必须有证据，并遵循适用的 Decision / RFC / ADR 流程。无法消解的基线冲突必须进入 `ASK_HUMAN`。首次 Bootstrap 仅限 Workspace 机制建设，但仍必须完成测试、Review、真实性检查和架构一致性审查。

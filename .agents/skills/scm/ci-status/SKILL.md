@@ -1,13 +1,13 @@
 ---
 name: ci-status
-description: Query and evaluate CI checks for an exact pull-request Commit through the configured SCM or CI provider. Use in the CI Loop before Review, Merge, or release eligibility is claimed.
+description: 通过已配置的 SCM 或 CI 提供方，查询并评估某个确切 PR Commit 的 CI 检查。在 CI Loop 中、声称可以 Review、Merge 或发布之前使用。
 ---
 
-# CI Status
+# CI 状态
 
-## Operation
+## 操作
 
-Use operation `ci-status`.
+使用操作 `ci-status`。
 
 ```text
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py ci-status \
@@ -15,28 +15,28 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py c
   --pr-id <pr-id> --ci-run-id <ci-run-id>
 ```
 
-Read `.agents/skills/infrastructure/external-adapter/SKILL.md` and use only adapter-defined flags. Do not query an unspecified Commit or substitute local test results for CI.
+阅读 `.agents/skills/infrastructure/external-adapter/SKILL.md`，只使用适配器定义的参数。不得查询未指定的 Commit，也不得用本地测试结果替代 CI。
 
-## Required inputs and evidence
+## 必需输入与证据
 
-- Provider and repository/service identity.
-- PR ID/URL, source and target Branches, and exact expected head Commit.
-- Required check names from repository policy, including applicable Lint, Build, Unit, Integration, and Contract checks.
-- Optional provider run/check IDs when following a known execution.
+- 提供方和仓库/服务标识。
+- PR ID/URL、源分支和目标分支，以及预期的确切 Head Commit。
+- 仓库 Policy 定义的必需检查名称，包括适用的 Lint、Build、Unit、Integration 和 Contract 检查。
+- 跟踪已知执行时可选提供的提供方运行/检查 ID。
 
-## Safety prerequisites
+## 安全前置条件
 
-- Confirm the PR still points to the expected Commit; stale checks from another Commit are invalid.
-- Treat missing, skipped, cancelled, pending, or unknown required checks as non-passing.
-- Keep provider credentials out of returned commands and evidence.
+- 确认 PR 仍指向预期 Commit；来自其他 Commit 的过期检查无效。
+- 将缺失、跳过、取消、待定或未知的必需检查视为未通过。
+- 返回的命令和证据中不得包含提供方凭据。
 
-## Output data and evidence
+## 输出数据与证据
 
-Return aggregate status, provider, repository, PR ID/URL, evaluated Commit, and for every required check its name, conclusion, run/check ID, URL, start/end timestamps, and sanitized failure evidence.
+返回汇总状态、提供方、仓库、PR ID/URL、已评估 Commit；并为每项必需检查返回名称、结论、运行/检查 ID、URL、开始/结束时间戳和已脱敏失败证据。
 
-## Gate and failure
+## 门禁与失败处理
 
-- Return `PASS` only when every required real provider check passed on the exact expected Commit.
-- Return `FAIL` when a required real check failed, `BLOCKED` when checks are pending/missing/stale or prerequisites disagree, and `NOT_CONFIGURED` when no provider connection exists.
-- A CI failure enters Troubleshooting; it never advances to Merge or Release.
-- Preserve the Stub JSON and exit code as evidence. It may return `NOT_CONFIGURED`, `BLOCKED`, or input-validation `FAIL`; it never returns PASS or real CI evidence.
+- 只有真实提供方针对确切预期 Commit 的每项必需检查均通过时，才返回 `PASS`。
+- 必需的真实检查失败时返回 `FAIL`；检查待定/缺失/过期或前置条件不一致时返回 `BLOCKED`；未连接提供方时返回 `NOT_CONFIGURED`。
+- CI 失败时进入 Troubleshooting；不得推进到 Merge 或 Release。
+- 将 Stub JSON 和退出码作为证据保留。它可以返回 `NOT_CONFIGURED`、`BLOCKED` 或输入校验 `FAIL`；绝不返回 PASS 或真实 CI 证据。

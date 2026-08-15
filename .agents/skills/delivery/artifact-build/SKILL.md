@@ -1,13 +1,13 @@
 ---
 name: artifact-build
-description: Build or resolve one immutable deployable Artifact from the final Source Commit that entered a service target default Branch after PR, CI, Review, and Merge. Use once before Daily promotion.
+description: 在 PR、CI、Review 和 Merge 完成后，根据进入服务目标默认分支的最终源 Commit 构建或解析一个不可变、可部署的制品。仅在推进 Daily 之前执行一次。
 ---
 
-# Artifact Build
+# 制品构建
 
-## Operation
+## 操作
 
-Use operation `artifact-build`.
+使用操作 `artifact-build`。
 
 ```text
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py artifact-build \
@@ -17,29 +17,29 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py a
   --evidence review-pass=<reference>
 ```
 
-Read `.agents/skills/infrastructure/external-adapter/SKILL.md` and use only adapter-defined flags. Prefer resolving an existing immutable Artifact for the same Source Commit over rebuilding it.
+阅读 `.agents/skills/infrastructure/external-adapter/SKILL.md`，只使用适配器定义的参数。对于同一个源 Commit，应优先解析已有的不可变制品，而不是重新构建。
 
-## Required inputs and evidence
+## 必需输入与证据
 
-- Work Item, Issue, service, repository, target default Branch, and exact post-Merge Source Commit.
-- PR ID/URL plus evidence references named `merged`, `ci-pass`, and `review-pass`, all bound to that Commit.
-- Build definition/provider reference and expected Artifact coordinates.
-- Release Manifest target and applicable source/build metadata.
+- Work Item、Issue、服务、仓库、目标默认分支，以及 Merge 后的确切源 Commit。
+- PR ID/URL，以及名为 `merged`、`ci-pass` 和 `review-pass` 的证据引用；它们必须都绑定到该 Commit。
+- 构建定义/提供方引用，以及预期制品坐标。
+- Release Manifest 目标及适用的源码/构建元数据。
 
-## Safety prerequisites
+## 安全前置条件
 
-- Verify the Source Commit actually entered the registered target default Branch; never build a PR head as the promotable release Artifact.
-- Build once for that Source Commit and preserve immutable provenance. Never rebuild separately for Daily, Staging, or Production.
-- Reject dirty source state, mutable tags without Digest, mismatched Commit evidence, or missing CI/Review/Merge evidence.
-- Do not expose registry credentials or secrets.
+- 验证源 Commit 已实际进入登记的目标默认分支；绝不能把 PR Head 构建为可推进的发布制品。
+- 针对该源 Commit 只构建一次，并保留不可变来源信息。不得分别为 Daily、Staging 或 Production 重新构建。
+- 拒绝脏源码状态、缺少 Digest 的可变标签、Commit 证据不匹配，或缺少 CI/Review/Merge 证据的请求。
+- 不得暴露镜像仓库凭据或 Secret。
 
-## Output data and evidence
+## 输出数据与证据
 
-Return status, provider, service, target Branch, Source Commit, build ID, Artifact ID/URI, immutable Digest, build definition, timestamps, provenance/attestation, sanitized logs, and whether an existing Artifact was reused.
+返回状态、提供方、服务、目标分支、源 Commit、构建 ID、制品 ID/URI、不可变 Digest、构建定义、时间戳、来源/证明、已脱敏日志，以及是否复用了已有制品。
 
-## Gate and failure
+## 门禁与失败处理
 
-- Return `PASS` only when a real builder/registry supplies an immutable Artifact and Digest traceable to the exact merged Source Commit.
-- Return `FAIL` for a real failed build, `BLOCKED` for provenance or prerequisite mismatch, and `NOT_CONFIGURED` for unavailable builder/registry configuration.
-- A new Source Commit requires a new build and invalidates affected downstream evidence; environment promotion must retain the same Digest.
-- Preserve the Stub JSON and exit code as evidence. It may return `NOT_CONFIGURED`, `BLOCKED`, or input-validation `FAIL`; it never returns PASS or a real Artifact/Digest.
+- 只有真实构建器/制品仓库提供了可追溯到确切 Merge 源 Commit 的不可变制品和 Digest 时，才返回 `PASS`。
+- 真实构建失败时返回 `FAIL`，来源或前置条件不匹配时返回 `BLOCKED`，构建器/制品仓库未配置时返回 `NOT_CONFIGURED`。
+- 新的源 Commit 必须重新构建，并使受影响的下游证据失效；环境推进必须保持相同 Digest。
+- 将 Stub JSON 和退出码作为证据保留。它可以返回 `NOT_CONFIGURED`、`BLOCKED` 或输入校验 `FAIL`；绝不返回 PASS 或真实制品/Digest。

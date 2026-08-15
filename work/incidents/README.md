@@ -1,7 +1,7 @@
-# Incidents
+# 事故
 
-Incident 用于生产故障或严重异常，必须使用 Incident Workflow：先 Triage 和评估影响，必要时 Mitigation，先恢复并稳定服务，再进行 Root Cause Analysis 和永久修复。
+事故用于生产故障或严重异常，必须使用事故工作流：先分诊和评估影响，必要时缓解，先恢复并稳定服务，再进行根因分析和永久修复。
 
-实例可包含 `incident.md`、`investigation.md`、`mitigation.md`、Issues、Plans、Release，以及严重事故的唯一 `postmortem.md` 正文。当前没有 Emergency Release 快捷流程；在明确 Policy 出现前，Incident 仍须遵守既有测试、CI、Review、环境和生产批准 Gate。
+实例可包含 `incident.md`、`investigation.md`、`mitigation.md`、实施项、计划、发布信息，以及严重事故唯一的 `postmortem.md` 正文。当前没有紧急发布快捷流程；在明确策略出现前，事故仍须遵守既有测试、持续集成、评审、环境和生产批准门禁。
 
-后续工作只能按实际性质映射为 Requirement、Bug、Incident、Tech Debt 或 Maintenance。
+后续工作只能按实际性质映射为需求、缺陷、事故、技术债或维护。

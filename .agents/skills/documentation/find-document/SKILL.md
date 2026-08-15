@@ -1,44 +1,44 @@
 ---
 name: find-document
-description: Locate the canonical Source of Truth before recording or updating project knowledge. Use for documentation requests, before creating Markdown, or when existing documents may overlap or conflict. Read-only by default.
+description: 在记录或更新项目知识之前，定位权威的唯一事实源。处理文档请求、创建 Markdown 之前，或现有文档可能重叠/冲突时使用。默认只读。
 ---
 
-# Find Document
+# 查找文档
 
-## Inputs
+## 输入
 
-- Documentation intent or proposed content.
-- Relevant Work Item, Issue, service, code, Decision, or existing document context.
-- Optional search scope supplied by the caller.
+- 文档维护意图或拟记录内容。
+- 相关 Work Item、Issue、服务、代码、Decision 或既有文档上下文。
+- 调用方可选提供的搜索范围。
 
-## Behavior
+## 执行方式
 
-1. Read `.agents/policies/documentation.md` and use it as the sole routing authority.
-2. Classify the content, then search the routed Source-of-Truth location before broader related locations.
-3. Inspect relevant code, Decisions, and links needed to distinguish current facts from stale or duplicate documentation.
-4. Select one result: `UPDATE`, `CREATE`, `LINK`, `NO_CHANGE`, or `CONFLICT`.
-5. Prefer an existing canonical document. Recommend `CREATE` only after the applicable locations were searched and no Source of Truth exists.
+1. 阅读 `.agents/policies/documentation.md`，并将其作为唯一的路由依据。
+2. 对内容分类；先搜索路由指定的唯一事实源位置，再搜索更广泛的相关位置。
+3. 检查相关代码、Decision 和链接，以区分当前事实与过期或重复文档。
+4. 选择一种结果：`UPDATE`、`CREATE`、`LINK`、`NO_CHANGE` 或 `CONFLICT`。
+5. 优先选择既有权威文档。只有搜索完适用位置且不存在唯一事实源时，才建议 `CREATE`。
 
-## Outputs
+## 输出
 
-Return:
+返回：
 
-- result classification;
-- searched scope;
-- canonical path or routed target;
-- selection reason and supporting evidence;
-- duplicate or conflicting candidates;
-- recommended next action.
+- 结果分类；
+- 已搜索范围；
+- 权威路径或路由目标；
+- 选择理由和支持证据；
+- 重复或冲突的候选文档；
+- 建议的下一步动作。
 
-## Failure and ASK_HUMAN
+## 失败与 ASK_HUMAN
 
-- Return `BLOCKED` when required files, repositories, or evidence cannot be inspected.
-- Return `CONFLICT` and enter `ASK_HUMAN` for product, architecture, public Contract, ownership, or unresolved Source-of-Truth conflicts.
-- Do not claim that no document exists when the applicable policy routes were not searched.
+- 无法检查必需文件、仓库或证据时返回 `BLOCKED`。
+- 遇到产品、架构、公共 Contract、所有权或未解决的唯一事实源冲突时，返回 `CONFLICT` 并进入 `ASK_HUMAN`。
+- 尚未搜索适用 Policy 路由时，不得声称文档不存在。
 
-## Boundaries
+## 边界
 
-- Remain read-only unless a caller explicitly starts a separate maintenance step.
-- Do not create, edit, move, commit, or delete files.
-- Do not invent a new documentation category, top-level directory, platform, template, script, or Work Item type.
-- Do not resolve conflicting facts by silently choosing one source.
+- 保持只读，除非调用方明确启动单独的维护步骤。
+- 不得创建、编辑、移动、提交或删除文件。
+- 不得发明新的文档类别、顶层目录、平台、模板、脚本或 Work Item 类型。
+- 不得通过静默选择某一来源来解决事实冲突。

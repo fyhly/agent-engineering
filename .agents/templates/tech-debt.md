@@ -1,22 +1,22 @@
-# Tech Debt: <title>
+# 技术债（Tech Debt）：<标题>
 
-- ID: `<TECH-id>`
-- Status: `DRAFT`
+- 编号：`<TECH-id>`
+- 状态：`DRAFT`
 
-## Current Problem
+## 当前问题
 
-## Target State
+## 目标状态
 
-## Analysis Artifacts
+## 分析产物
 
-- Evidence, cost, Scope/Non-goals, risks, compatibility, migration, and measurable engineering Acceptance Criteria Source of Truth: `analysis.md`
-- Decisions: `decisions.md`
+- 证据、成本、范围/非目标、风险、兼容性、迁移和可度量工程验收标准的唯一事实源：`analysis.md`
+- 决策：`decisions.md`
 
-Do not duplicate the analysis body in this primary Tech Debt file.
+不得在此 Tech Debt 主文件中重复分析正文。
 
-## Status File
+## 状态文件
 
-`status.yaml` schema:
+`status.yaml` schema：
 
 ```yaml
 schema_version: 1

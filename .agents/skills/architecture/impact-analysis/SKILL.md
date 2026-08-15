@@ -1,32 +1,32 @@
 ---
 name: impact-analysis
-description: Confirm which services and Contracts a Work Item affects. Use before Issue decomposition for Requirements, Bugs, Incidents, Tech Debt, or Maintenance; always validate docs/system candidates against real code in repos. Read-only by default.
+description: 确认一个 Work Item 会影响哪些服务与 Contract。在 Requirement、Bug、Incident、Tech Debt 或 Maintenance 拆分 Issue 之前使用；必须用 repos 中的真实代码验证 docs/system 给出的候选服务。默认只读。
 ---
 
-# Impact Analysis
+# 影响分析
 
-## Inputs
+## 输入
 
-- Work Item type, ID, Goal, Scope, Constraints, and Acceptance Criteria.
-- Known evidence, service hints, open questions, and accepted Decisions.
+- Work Item 类型、ID、目标、范围、约束和验收标准。
+- 已知证据、服务线索、待解决问题和已接受的决策。
 
-## Preconditions
+## 前置条件
 
-- Read `AGENTS.md`, the architecture baseline, `.agents/workflows/intake.md`, and the applicable type Workflow.
-- Apply `.agents/policies/architecture.md`, `service-boundary.md`, and `decision-making.md`.
-- Do not proceed past unresolved intent or a decision owned by the user.
+- 阅读 `AGENTS.md`、架构基线、`.agents/workflows/intake.md` 及适用类型的 Workflow。
+- 应用 `.agents/policies/architecture.md`、`service-boundary.md` 和 `decision-making.md`。
+- 如果意图尚未明确，或存在必须由用户决定的事项，不得继续推进。
 
-## Steps
+## 步骤
 
-1. Read `docs/system/services.yaml`, `dependencies.yaml`, `environments.yaml`, relevant domains, architecture, design, and ADRs to identify candidate services.
-2. Inspect each candidate in `repos/<service>/`, including applicable service instructions, entry points, API/Event schemas, callers, consumers, persistence, and tests.
-3. Confirm or exclude every candidate with code evidence; expand the search when code reveals additional producers, consumers, or dependencies.
-4. Identify affected Contracts, compatibility concerns, data/service ownership, development dependencies, release dependencies, risks, and verification scope.
-5. Separate factual gaps from product or architecture decisions and route them through Clarification or `ASK_HUMAN`.
+1. 阅读 `docs/system/services.yaml`、`dependencies.yaml`、`environments.yaml`、相关领域文档、架构、设计和 ADR，识别候选服务。
+2. 检查 `repos/<service>/` 中的每个候选服务，包括适用的服务指令、入口、API/Event Schema、调用方、消费者、持久化实现和测试。
+3. 使用代码证据确认或排除每个候选服务；代码揭示额外生产者、消费者或依赖时，扩大搜索范围。
+4. 识别受影响的 Contract、兼容性问题、数据/服务所有权、开发依赖、发布依赖、风险和验证范围。
+5. 区分事实缺口与产品或架构决策，并将它们分别交给澄清流程或 `ASK_HUMAN`。
 
-## Structured Output
+## 结构化输出
 
-Return one mapping with:
+返回一个包含以下字段的映射：
 
 ```yaml
 status: PASS | NEEDS_CLARIFICATION | NEEDS_DECISION | BLOCKED
@@ -41,15 +41,15 @@ risks: [string]
 open_questions: [string]
 ```
 
-## Failure and ASK_HUMAN
+## 失败与 ASK_HUMAN
 
-- Return `BLOCKED` when required system knowledge or repositories cannot be inspected; do not invent evidence.
-- Use `NEEDS_CLARIFICATION` when intent is unknown and `NEEDS_DECISION` for the cases in `decision-making.md`.
-- Enter `ASK_HUMAN` for unresolved documentation/code conflicts that imply product, Contract, ownership, or architecture change.
+- 无法检查必需的系统知识或仓库时，返回 `BLOCKED`；不得编造证据。
+- 意图不明确时使用 `NEEDS_CLARIFICATION`；遇到 `decision-making.md` 定义的情形时使用 `NEEDS_DECISION`。
+- 文档与代码的冲突尚未解决，且意味着产品、Contract、所有权或架构变更时，进入 `ASK_HUMAN`。
 
-## Boundaries
+## 边界
 
-- Remain read-only; do not edit code, documentation, Work Items, branches, or external systems.
-- Never confirm impact from service names or `docs/system/` alone; `repos/` code validation is mandatory.
-- Do not decide Breaking Changes, service-boundary changes, public Contracts, or critical infrastructure.
-- Hand confirmed output to `architecture/issue-planning`; do not implement or create PRs.
+- 保持只读；不得编辑代码、文档、Work Item、分支或外部系统。
+- 不得只根据服务名称或 `docs/system/` 确认影响；必须验证 `repos/` 中的代码。
+- 不得自行决定 Breaking Change、服务边界变更、公共 Contract 或关键基础设施事项。
+- 将已确认的输出交给 `architecture/issue-planning`；不得实施或创建 PR。

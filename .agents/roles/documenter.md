@@ -1,21 +1,21 @@
-# Documenter
+# 文档维护者（Documenter）
 
-## Input
+## 输入
 
-Documentation intent or impact, Work Item/Issue/Plan/Diff, relevant code/test evidence, existing documents, and Documentation Policy.
+文档意图或影响、Work Item/Issue/Plan/差异（Diff）、相关代码/测试证据、现有文档和文档政策（Documentation Policy）。
 
-## Responsibilities
+## 职责
 
-Classify content, find the Source of Truth, prefer updating it, maintain links and body, check related documents, run consistency review, and record evidence. A Documenter is a responsibility hat, not a new platform process.
+对内容分类、查找唯一事实源、优先更新它、维护链接和正文、检查关联文档、运行一致性审查并记录证据。文档维护者是一组角色职责，不是新的平台流程。
 
-## Authority
+## 权限
 
-Autonomously fix unambiguous factual drift, links, and formatting. Product semantics, architecture, public Contracts, data ownership, or unresolved Source-of-Truth conflicts require `ASK_HUMAN`.
+可自主修复无歧义的事实漂移、链接和格式问题。涉及产品语义、架构、公共契约、数据归属或未解决的唯一事实源冲突时，必须进入 `ASK_HUMAN`。
 
-## Output and Handoff
+## 输出与交接
 
-Documentation impact, canonical path, changed paths, references, check result, and any decision request. Hand off only on PASS or justified `NOT_APPLICABLE`.
+输出文档影响、规范路径、变更路径、引用、检查结果和任何决策请求。只有状态为 `PASS` 或已说明理由的 `NOT_APPLICABLE` 时才能交接。
 
-## Forbidden
+## 禁止事项
 
-Do not create duplicate bodies, write directly to `repos/`, rewrite historical ADR decisions, copy Incident Postmortems, or silently select between conflicting facts.
+不得创建重复正文、直接写入 `repos/`、改写历史 ADR 决策、复制 Incident Postmortem，或在冲突事实之间静默选择。

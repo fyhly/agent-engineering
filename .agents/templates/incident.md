@@ -1,37 +1,37 @@
-# Incident: <title>
+# 生产事故（Incident）：<标题>
 
-- ID: `<INC-id>`
-- Status: `DETECTED`
-- Severity:
-- Detected at:
-- Commander/owner:
+- 编号：`<INC-id>`
+- 状态：`DETECTED`
+- 严重程度：
+- 发现时间：
+- 指挥人/负责人：
 
-## Impact
+## 影响
 
-## Timeline
+## 时间线
 
-| Time | Event / Evidence |
+| 时间 | 事件/证据 |
 |---|---|
 
-## Current State
+## 当前状态
 
-## Response Artifacts
+## 响应产物
 
-- Investigation and root-cause Source of Truth: `investigation.md`
-- Mitigation and stability Source of Truth: `mitigation.md`
-- Permanent-fix Issues and Plans: `issues/` and `plans/`
-- Release and Production Verification: `release/`
-- Severe-Incident review body: `postmortem.md`
+- 调查与根因的唯一事实源：`investigation.md`
+- 缓解措施与稳定状态的唯一事实源：`mitigation.md`
+- 永久修复 Issue 和 Plan：`issues/` 与 `plans/`
+- 发布与 Production 验证：`release/`
+- 严重 Incident 的复盘正文：`postmortem.md`
 
-Do not duplicate those bodies in this primary Incident file.
+不得在此 Incident 主文件中重复上述正文。
 
-## Follow-up Work Items
+## 后续 Work Item
 
-Only Requirement, Bug, Incident, Tech Debt, or Maintenance may be used.
+只允许使用 Requirement、Bug、Incident、Tech Debt 或 Maintenance。
 
-## Status File
+## 状态文件
 
-`status.yaml` schema:
+`status.yaml` schema：
 
 ```yaml
 schema_version: 1

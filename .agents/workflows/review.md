@@ -1,27 +1,27 @@
-# Review Workflow
+# 审查工作流（Review Workflow）
 
-## Contract
+## 契约
 
-| Field | Value |
+| 字段 | 内容 |
 |---|---|
-| Inputs | Requirement/Issue/Plan, final Diff and commit, test/CI evidence, decisions, documentation and release context |
-| Roles | Developer performs Self Review; independent Reviewer performs formal Review |
-| Policies | Architecture, Coding, Testing, Compatibility, Documentation, Git, DoD |
-| Templates | Issue, Plan, Decision, Release |
-| Outputs | Evidence-based findings, Review result, repaired commits, and merged default-branch Source Commit |
+| 输入 | Requirement/Issue/Plan、最终差异（Diff）和 Commit、测试/CI 证据、决策、文档及发布上下文 |
+| 角色 | 开发者（Developer）执行自审（Self Review）；独立评审者（Reviewer）执行正式评审 |
+| 策略 | 架构（Architecture）、编码（Coding）、测试（Testing）、兼容性（Compatibility）、文档（Documentation）、Git、DoD |
+| 模板 | Issue、Plan、Decision、Release |
+| 输出 | 基于证据的发现、Review 结果、已修复的 Commit 和已合并到默认分支的源 Commit |
 
-## Flow
+## 流程
 
-1. Developer completes Tests and Self Review.
-2. PR runs applicable CI checks.
-3. An independent Reviewer checks correctness, architecture/Plan/Requirement compliance, compatibility, errors, concurrency, security, performance, tests, regression risk, and scope.
-4. Blocking findings return to Developer → Tests → CI → Re-review.
-5. Merge only after CI and Review pass; record the actual final Source Commit on the target default branch.
+1. 开发者完成测试和 Self Review。
+2. PR 运行适用的 CI 检查。
+3. 独立 Reviewer 检查正确性、架构/Plan/Requirement 符合度、兼容性、错误处理、并发、安全、性能、测试、回归风险和范围。
+4. 阻塞性发现返回开发者 → 测试 → CI → 重新 Review。
+5. 只有 CI 和 Review 都通过后才能 Merge；记录目标默认分支上实际的最终源 Commit。
 
-## Gate
+## 门禁（Gate）
 
-CI is green, no Blocking Finding remains, documentation impact is resolved, and the merged commit is identifiable.
+CI 必须通过，不得遗留阻塞性发现，文档影响已处理，且已合并 Commit 可被准确识别。
 
-## Failure
+## 失败处理
 
-Blocking findings return to Developer → Tests → CI → Re-review. Missing or false external evidence is `NOT_CONFIGURED/BLOCKED`, not approval.
+阻塞性发现返回开发者 → 测试 → CI → 重新 Review。缺失或伪造的外部证据状态是 `NOT_CONFIGURED/BLOCKED`，不得视为批准。

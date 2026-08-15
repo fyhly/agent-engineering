@@ -1,14 +1,13 @@
 ---
 name: log-analysis
-description: Query and analyze service logs through an external log provider. Use when investigating runtime errors, incidents, deployments, or time-bounded service behavior and real log-platform evidence is required.
+description: 通过外部日志提供方查询并分析服务日志。在调查运行时错误、Incident、部署或限定时间范围的服务行为，且需要真实日志平台证据时使用。
 ---
 
-# Log Analysis
+# 日志分析
 
-Collect an exact service, environment, time range, and provider-native query.
-Do not invent log lines or treat examples as evidence.
+收集确切的服务、环境、时间范围和提供方原生查询。不得编造日志行，也不得将示例视为证据。
 
-Invoke the shared contract validator until a real provider adapter is connected:
+在接入真实提供方适配器之前，调用共享 Contract 校验器：
 
 ```bash
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
@@ -21,6 +20,4 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
   --end-time <ISO-8601>
 ```
 
-Treat `NOT_CONFIGURED` as an honest integration gap and `BLOCKED` as missing
-query context. A real adapter must return provider query IDs, the exact time
-range, and unmodified evidence before a Workflow may use the result.
+将 `NOT_CONFIGURED` 视为如实报告的集成缺口，将 `BLOCKED` 视为缺少查询上下文。真实适配器必须返回提供方查询 ID、确切时间范围和未经修改的证据，Workflow 才可使用该结果。

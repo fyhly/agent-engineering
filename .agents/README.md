@@ -1,18 +1,18 @@
-# Agent Protocol
+# 智能体研发协议
 
-The protocol has five boundaries:
+协议包含五类边界：
 
 ```text
-Role follows Workflow
-→ Policy authorizes and gates the step
-→ Skill performs the action
-→ Template shapes the artifact
+角色遵循工作流
+→ 策略授权并约束当前步骤
+→ 技能执行具体动作
+→ 模板规定产物格式
 ```
 
-- `workflows/`: ordered state transitions and failure paths.
-- `policies/`: mandatory rules, prohibitions, DoR, DoD, and environment gates.
-- `roles/`: responsibility, authority, outputs, and handoff conditions.
-- `templates/`: canonical shapes for Agent-created engineering artifacts.
-- `skills/`: self-contained execution procedures and, only when needed, scripts.
+- `workflows/`：有序状态转换和失败路径。
+- `policies/`：强制规则、禁止事项、就绪定义、完成定义和环境门禁。
+- `roles/`：职责、权限、输出和交接条件。
+- `templates/`：智能体生成工程产物的规范格式。
+- `skills/`：自包含的执行步骤，以及仅在必要时提供的脚本。
 
-Load only the files relevant to the current stage, but never omit an applicable mandatory policy.
+只加载当前阶段相关的文件，但不得遗漏任何适用的强制策略。

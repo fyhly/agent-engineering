@@ -1,24 +1,24 @@
-# Incident Postmortem: <INC-id> — <title>
+# Incident 事故复盘：<INC-id> — <标题>
 
-This file is the Incident's canonical review body. Do not automatically duplicate it under `docs/postmortems/`.
+此文件是该 Incident 的权威复盘正文。不得自动将其复制到 `docs/postmortems/`。
 
-## Summary and Impact
+## 摘要与影响
 
-## Timeline
+## 时间线
 
-## Detection
+## 发现方式
 
-## Mitigation and Recovery
+## 缓解与恢复
 
-## Root Cause
+## 根因
 
-## Contributing Factors
+## 促成因素
 
-## What Went Well / Poorly
+## 做得好的地方/需要改进的地方
 
-## Corrective Actions
+## 改进措施
 
-| Action | Work Item type/ID | Owner | Due | Status |
+| 措施 | Work Item 类型/ID | 负责人 | 截止日期 | 状态 |
 |---|---|---|---|---|
 
-Corrective actions must map to one of the existing five Work Item types.
+改进措施必须映射到现有五种 Work Item 类型之一。

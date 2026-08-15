@@ -1,31 +1,31 @@
-# Bug: <title>
+# 缺陷（Bug）：<标题>
 
-- ID: `<BUG-id>`
-- Status: `DRAFT`
-- Environment:
-- Severity:
+- 编号：`<BUG-id>`
+- 状态：`DRAFT`
+- 环境：
+- 严重程度：
 
-## Observed Behavior
+## 实际行为
 
-## Expected Behavior
+## 预期行为
 
-## Impact
+## 影响
 
-## Investigation Artifacts
+## 调查产物
 
-- Evidence, reproduction, hypothesis, investigation, root cause, and Regression Test proof Source of Truth: `investigation.md`
-- Decisions: `decisions.md`
+- 证据、复现、假设、调查、根因和回归测试证明的唯一事实源：`investigation.md`
+- 决策：`decisions.md`
 
-Do not duplicate the investigation body in this primary Bug file.
+不得在此 Bug 主文件中重复调查正文。
 
-## Acceptance Criteria
+## 验收标准
 
-- [ ] Original failure no longer occurs.
-- [ ] Regression Test passes after the fix.
+- [ ] 原始失败不再发生。
+- [ ] 修复后回归测试通过。
 
-## Status File
+## 状态文件
 
-`status.yaml` schema:
+`status.yaml` schema：
 
 ```yaml
 schema_version: 1

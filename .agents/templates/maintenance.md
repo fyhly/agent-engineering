@@ -1,30 +1,30 @@
-# Maintenance: <title>
+# 维护任务（Maintenance）：<标题>
 
-- ID: `<MAINT-id>`
-- Status: `DRAFT`
+- 编号：`<MAINT-id>`
+- 状态：`DRAFT`
 
-## Maintained Object
+## 维护对象
 
-- Current version/state:
-- Target version/state:
+- 当前版本/状态：
+- 目标版本/状态：
 
-## Scope / Non-goals
+## 范围/非目标
 
-## Acceptance Criteria
+## 验收标准
 
-- [ ] Build/runtime compatibility is verified.
-- [ ] Applicable rollback is verified.
+- [ ] 已验证 Build/运行时兼容性。
+- [ ] 已验证适用的回滚方案。
 
-## Analysis Artifacts
+## 分析产物
 
-- Version differences, compatibility/security risks, impact, migration, and rollback conditions Source of Truth: `analysis.md`
-- Decisions: `decisions.md`
+- 版本差异、兼容性/安全风险、影响、迁移和回滚条件的唯一事实源：`analysis.md`
+- 决策：`decisions.md`
 
-Do not duplicate the analysis body in this primary Maintenance file.
+不得在此 Maintenance 主文件中重复分析正文。
 
-## Status File
+## 状态文件
 
-`status.yaml` schema:
+`status.yaml` schema：
 
 ```yaml
 schema_version: 1

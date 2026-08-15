@@ -1,32 +1,32 @@
-# Troubleshooting Workflow
+# 故障排查工作流（Troubleshooting Workflow）
 
-## Contract
+## 契约
 
-| Field | Value |
+| 字段 | 内容 |
 |---|---|
-| Inputs | Exact failing command, relevant output, Worktree/commit, environment, recent changes, and attempt history |
-| Roles | Debugger with Developer/Tester; Architect for architecture causes |
-| Policies | Debugging, Testing, Decision-Making |
-| Templates | Bug/Incident and Plan when failure creates or changes a Work Item; otherwise existing Issue evidence |
-| Outputs | Stable reproduction, classification, tested hypotheses, root cause, Regression Test, fix verification, or decision request |
+| 输入 | 精确失败命令、相关输出、Worktree/Commit、环境、最近变更和尝试历史 |
+| 角色 | 排错者（Debugger）与开发者（Developer）/测试者（Tester）配合；架构类原因由架构师（Architect）参与 |
+| 策略 | 排错（Debugging）、测试（Testing）、决策（Decision-Making） |
+| 模板 | 失败新建或改变 Work Item 时使用 Bug/Incident 及 Plan；否则使用现有 Issue 证据 |
+| 输出 | 稳定复现、问题分类、已验证假设、根因、回归测试、修复验证或决策请求 |
 
-## Flow
+## 流程
 
 ```text
 DETECTED → COLLECTING_EVIDENCE → REPRODUCING → CLASSIFYING
 → FORMING_HYPOTHESIS → VALIDATING_HYPOTHESIS → ROOT_CAUSE_FOUND
-→ CREATING_REGRESSION_TEST (when applicable) → FIXING
+→ CREATING_REGRESSION_TEST（适用时）→ FIXING
 → VERIFYING → REGRESSION_TESTING → RESOLVED
 ```
 
-Capture the failing command, relevant error, and first actionable failure. Reproduce and minimize it, classify it, and validate one main hypothesis at a time. A Bug/Incident Regression Test should fail before the fix. Verify the original failure first, then expand validation by layer.
+记录失败命令、相关错误和第一个可操作的失败。复现并缩小范围，完成分类，每次只验证一个主要假设。Bug/Incident 回归测试应在修复前失败。先验证原始失败，再逐层扩大验证范围。
 
-Never delete/skip tests, weaken assertions, hide errors, swallow exceptions, or inflate timeouts to manufacture green results. After three meaningful hypotheses or fix attempts for the same root cause, return `NEEDS_DECISION` with evidence, exclusions, attempts, likely cause, and recommendation.
+严禁删除/跳过测试、弱化断言、隐藏错误、吞掉异常或放大超时来制造通过假象。对同一根因进行三次有意义的假设验证或修复尝试后，应返回 `NEEDS_DECISION`，并提供证据、已排除项、尝试历史、最可能原因和建议。
 
-## Gate
+## 门禁（Gate）
 
-Resolution requires the original failure to pass and all applicable related validation to remain green, with evidence tied to the final commit or environment state.
+只有原始失败已验证通过、所有适用的相关验证仍通过，且证据绑定最终 Commit 或环境状态时，问题才算解决。
 
-## Failure
+## 失败处理
 
-An invalidated hypothesis returns to evidence/reproduction. Exhausted budget, missing authority, or an unsafe fix enters `NEEDS_DECISION/ASK_HUMAN` with the required decision context.
+假设被否定后返回证据收集/复现步骤。尝试预算耗尽、缺少授权或修复不安全时，带上所需决策上下文进入 `NEEDS_DECISION/ASK_HUMAN`。

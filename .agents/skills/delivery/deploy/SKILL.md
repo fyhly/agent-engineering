@@ -1,13 +1,13 @@
 ---
 name: deploy
-description: Promote an immutable release Artifact to Daily, Staging, or Production through the configured deployment provider. Use only in environment order with the exact Digest recorded in the parent Work Item Release Manifest.
+description: 通过已配置的部署提供方，将不可变发布制品推进到 Daily、Staging 或 Production。仅可按环境顺序使用，并必须采用父 Work Item 的 Release Manifest 中记录的确切 Digest。
 ---
 
-# Deploy
+# 部署
 
-## Operation
+## 操作
 
-Use operation `deploy` for target environment `daily`, `staging`, or `production`.
+针对目标环境 `daily`、`staging` 或 `production` 使用操作 `deploy`。
 
 ```text
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py deploy \
@@ -18,30 +18,30 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py d
   <required-environment-gate-and-approval-flags>
 ```
 
-Read `.agents/skills/infrastructure/external-adapter/SKILL.md` and use only adapter-defined flags. Staging adds `daily-gate` evidence; Production adds `staging-gate` evidence and `--approval-id`. Deployment never builds an Artifact.
+阅读 `.agents/skills/infrastructure/external-adapter/SKILL.md`，只使用适配器定义的参数。Staging 额外提供 `daily-gate` 证据；Production 额外提供 `staging-gate` 证据和 `--approval-id`。部署过程绝不构建制品。
 
-## Required inputs and evidence
+## 必需输入与证据
 
-- Work Item Release Manifest, service, target environment, deployment target, rollout order, and provider reference.
-- Target default-Branch Source Commit, Artifact ID, and immutable Digest from `artifact-build`.
-- Required preceding Gate evidence: Local before Daily, `DAILY_READY` before Staging, and `STAGING_READY` before Production.
-- Rollback target/plan and migration/compatibility evidence.
-- For Production, `approval-id` and `staging-gate` evidence bound to the exact Manifest, Source Commits, Digests, migrations, and order.
+- Work Item Release Manifest、服务、目标环境、部署目标、发布顺序和提供方引用。
+- 目标默认分支的源 Commit，以及来自 `artifact-build` 的制品 ID 和不可变 Digest。
+- 必需的前置 Gate 证据：Daily 之前的 Local、Staging 之前的 `DAILY_READY`，以及 Production 之前的 `STAGING_READY`。
+- 回滚目标/方案和迁移/兼容性证据。
+- 对于 Production，提供绑定到确切 Manifest、源 Commit、Digest、迁移和顺序的 `approval-id` 与 `staging-gate` 证据。
 
-## Safety prerequisites
+## 安全前置条件
 
-- Confirm the requested Digest exactly matches the Manifest and every previous environment; never rebuild or substitute a tag.
-- Follow Daily → Staging → Production without skipping a Gate. There is no Emergency bypass.
-- Reject expired or mismatched Production approval, unsafe migration order, unknown rollback, or incomplete affected-service ordering.
-- Redact secrets and provider credentials.
+- 确认请求的 Digest 与 Manifest 及每个前序环境完全一致；不得重新构建或替换标签。
+- 按 Daily → Staging → Production 顺序推进，不得跳过 Gate。不存在 Emergency 绕过方式。
+- 拒绝已过期或不匹配的 Production 批准、不安全的迁移顺序、未知回滚方案，或不完整的受影响服务顺序。
+- 对 Secret 和提供方凭据进行脱敏。
 
-## Output data and evidence
+## 输出数据与证据
 
-Return status, provider, deployment/run ID and URL, service, environment, target, Source Commit, requested and observed Digest, rollout step, timestamps, sanitized logs/events, and approval reference when Production.
+返回状态、提供方、部署/运行 ID 与 URL、服务、环境、目标、源 Commit、请求和观测到的 Digest、发布步骤、时间戳、已脱敏日志/事件；Production 还须返回批准引用。
 
-## Gate and failure
+## 门禁与失败处理
 
-- A real deployment result may be `PASS`, `FAIL`, or `BLOCKED`; `PASS` means deployment completed only and does not satisfy the environment verification Gate.
-- Return `NOT_CONFIGURED` when provider access is unavailable and `BLOCKED` for missing Gate, approval, provenance, order, or rollback prerequisites.
-- On real failure, enter Troubleshooting and evaluate rollback; do not advance environments.
-- Preserve the Stub JSON and exit code as evidence. It may return `NOT_CONFIGURED`, `BLOCKED`, or input-validation `FAIL`; it never returns PASS or real deployment evidence.
+- 真实部署结果可以是 `PASS`、`FAIL` 或 `BLOCKED`；`PASS` 只表示部署完成，并不满足环境验证 Gate。
+- 提供方不可访问时返回 `NOT_CONFIGURED`；缺少 Gate、批准、来源、顺序或回滚前置条件时返回 `BLOCKED`。
+- 真实操作失败时进入 Troubleshooting 并评估回滚；不得推进到下一环境。
+- 将 Stub JSON 和退出码作为证据保留。它可以返回 `NOT_CONFIGURED`、`BLOCKED` 或输入校验 `FAIL`；绝不返回 PASS 或真实部署证据。

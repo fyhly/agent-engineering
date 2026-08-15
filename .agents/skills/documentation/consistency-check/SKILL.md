@@ -1,44 +1,44 @@
 ---
 name: consistency-check
-description: Verify documentation routing, uniqueness, links, and factual consistency after a proposed documentation change. Use before committing Documentation Maintenance changes. Read-only by default.
+description: 在提出文档变更后，验证文档路由、唯一性、链接和事实一致性。在提交 Documentation Maintenance 变更之前使用。默认只读。
 ---
 
-# Consistency Check
+# 一致性检查
 
-## Inputs
+## 输入
 
-- Proposed changed paths and diff.
-- The `find-document` result and `maintain-docs` summary.
-- `.agents/policies/documentation.md`, related documents, code, and Decision evidence.
+- 拟变更路径和 Diff。
+- `find-document` 结果和 `maintain-docs` 摘要。
+- `.agents/policies/documentation.md`、相关文档、代码和 Decision 证据。
 
-## Behavior
+## 执行方式
 
-1. Verify that every changed path follows the Documentation Policy and Work Item or service ownership rules.
-2. Search for duplicate bodies and competing Sources of Truth.
-3. Compare changed claims with related documents, current code, accepted Decisions, links, and referenced paths.
-4. Verify that service documentation was changed in its Issue Worktree, historical ADR decisions were preserved, and Incident Postmortem content was not copied into `docs/postmortems/`.
-5. Classify the result as `PASS`, `FAIL`, `BLOCKED`, `ASK_HUMAN`, or justified `NOT_APPLICABLE`.
+1. 验证每条变更路径都符合 Documentation Policy 以及 Work Item 或服务所有权规则。
+2. 搜索重复正文和相互竞争的唯一事实源。
+3. 将变更后的声明与相关文档、当前代码、已接受 Decision、链接和引用路径进行比较。
+4. 验证服务文档是在其 Issue Worktree 中变更，历史 ADR 决策得到保留，且 Incident Postmortem 内容未复制到 `docs/postmortems/`。
+5. 将结果分类为 `PASS`、`FAIL`、`BLOCKED`、`ASK_HUMAN`，或有充分理由的 `NOT_APPLICABLE`。
 
-## Outputs
+## 输出
 
-Return:
+返回：
 
-- overall result;
-- checked scope and changed paths;
-- routing, duplication, link, and factual consistency findings;
-- evidence for each blocking finding;
-- exact files or decisions requiring follow-up.
+- 总体结果；
+- 已检查范围和变更路径；
+- 路由、重复、链接和事实一致性发现；
+- 每项阻断性发现的证据；
+- 需要后续处理的确切文件或决策。
 
-## Failure and ASK_HUMAN
+## 失败与 ASK_HUMAN
 
-- Return `FAIL` with actionable paths when ordinary documentation drift or broken links can be corrected through maintenance.
-- Return `BLOCKED` when required evidence cannot be inspected.
-- Enter `ASK_HUMAN` for product, architecture, public Contract, ownership, or unresolved Source-of-Truth conflicts.
-- Use `NOT_APPLICABLE` only with a checked scope and explicit reason.
+- 普通文档漂移或断链可通过维护修正时，返回 `FAIL` 并提供可操作路径。
+- 无法检查必需证据时返回 `BLOCKED`。
+- 遇到产品、架构、公共 Contract、所有权或未解决的唯一事实源冲突时，进入 `ASK_HUMAN`。
+- 只有同时提供已检查范围和明确理由时，才使用 `NOT_APPLICABLE`。
 
-## Boundaries
+## 边界
 
-- Remain read-only: do not edit, create, move, commit, or delete files.
-- Do not weaken a finding to make the check pass.
-- Do not treat Mock, unavailable external evidence, or an unchecked location as proof of consistency.
-- Do not introduce a platform, template, script, top-level directory, or Work Item type.
+- 保持只读：不得编辑、创建、移动、提交或删除文件。
+- 不得为了让检查通过而弱化发现。
+- 不得将 Mock、不可用的外部证据或未经检查的位置视为一致性证明。
+- 不得引入平台、模板、脚本、顶层目录或 Work Item 类型。

@@ -1,45 +1,45 @@
 ---
 name: maintain-docs
-description: Update canonical project documentation after its Source of Truth has been identified. Use after find-document returns an actionable documentation result and the change is authorized.
+description: 在识别唯一事实源后更新权威项目文档。在 find-document 返回可操作的文档结果且变更已获授权后使用。
 ---
 
-# Maintain Docs
+# 维护文档
 
-## Inputs
+## 输入
 
-- An authorized documentation change.
-- The `find-document` result, including classification, searched scope, canonical path, and evidence.
-- Relevant Work Item, Issue, service, code, Decision, and related documents.
+- 已获授权的文档变更。
+- `find-document` 结果，包括分类、已搜索范围、权威路径和证据。
+- 相关 Work Item、Issue、服务、代码、Decision 和关联文档。
 
-## Behavior
+## 执行方式
 
-1. Read `.agents/policies/documentation.md` and reject routing that conflicts with it.
-2. Stop on `CONFLICT` or incomplete search evidence; do not edit until the conflict is resolved.
-3. For `UPDATE`, modify the existing canonical document. For `LINK`, add only the necessary reference. For `NO_CHANGE`, leave files untouched.
-4. For `CREATE`, create one document only when no applicable Source of Truth exists, using the policy-selected location.
-5. For service-internal knowledge, treat `repos/<service>/docs/` as the logical destination but edit the corresponding Issue Worktree under `worktrees/<work-item>/<issue>-<service>/`.
-6. Preserve historical ADR decisions, Work Item ownership, and the Incident Postmortem boundary.
-7. Return the changed paths and related documents to `consistency-check`; commit only after that read-only check passes.
+1. 阅读 `.agents/policies/documentation.md`，拒绝与其冲突的路由。
+2. 遇到 `CONFLICT` 或搜索证据不完整时停止；冲突解决前不得编辑。
+3. 对于 `UPDATE`，修改既有权威文档；对于 `LINK`，只添加必要引用；对于 `NO_CHANGE`，不改动文件。
+4. 对于 `CREATE`，只有不存在适用的唯一事实源时，才在 Policy 指定位置创建一份文档。
+5. 对于服务内部知识，将 `repos/<service>/docs/` 作为逻辑目标，但实际在 `worktrees/<work-item>/<issue>-<service>/` 下对应的 Issue Worktree 中编辑。
+6. 保留历史 ADR 决策、Work Item 所有权和 Incident Postmortem 边界。
+7. 将变更路径和关联文档交给 `consistency-check`；只有该只读检查通过后才可提交。
 
-## Outputs
+## 输出
 
-Return:
+返回：
 
-- result classification;
-- canonical path and changed paths;
-- concise change summary and supporting evidence;
-- related documents checked or still requiring review;
-- consistency-check input and any blocker.
+- 结果分类；
+- 权威路径和变更路径；
+- 简明变更摘要和支持证据；
+- 已检查或仍需审查的关联文档；
+- consistency-check 输入和所有阻断项。
 
-## Failure and ASK_HUMAN
+## 失败与 ASK_HUMAN
 
-- Return `BLOCKED` when the canonical target or required Issue Worktree is unavailable.
-- Enter `ASK_HUMAN` before editing when new information conflicts with product semantics, architecture, a public Contract, ownership, or an unresolved Source of Truth.
-- Return `NO_CHANGE` or `LINK` instead of creating a duplicate body.
+- 权威目标或必需 Issue Worktree 不可用时返回 `BLOCKED`。
+- 新信息与产品语义、架构、公共 Contract、所有权或未解决的唯一事实源冲突时，编辑前进入 `ASK_HUMAN`。
+- 返回 `NO_CHANGE` 或 `LINK`，不得创建重复正文。
 
-## Boundaries
+## 边界
 
-- Never write directly to `repos/<service>/`.
-- Never duplicate a Markdown body, silently overwrite conflicting facts, rewrite historical ADR decisions, or copy an Incident Postmortem into `docs/postmortems/`.
-- Do not create a platform, template, script, top-level directory, or Work Item type.
-- Do not commit before `consistency-check` passes; the Documentation Workflow owns the final commit step.
+- 绝不直接写入 `repos/<service>/`。
+- 绝不复制 Markdown 正文、静默覆盖冲突事实、改写历史 ADR 决策，或将 Incident Postmortem 复制到 `docs/postmortems/`。
+- 不得创建平台、模板、脚本、顶层目录或 Work Item 类型。
+- `consistency-check` 通过前不得提交；最终提交步骤由 Documentation Workflow 负责。

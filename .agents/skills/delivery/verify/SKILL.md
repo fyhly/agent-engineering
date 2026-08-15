@@ -1,13 +1,13 @@
 ---
 name: verify
-description: Verify a deployed Artifact against the required Daily, Staging, or Production environment checks using real provider evidence. Use after deploy and before marking an environment Gate ready.
+description: 使用真实提供方证据，按 Daily、Staging 或 Production 环境的必需检查验证已部署制品。在 deploy 之后、将环境 Gate 标记为就绪之前使用。
 ---
 
-# Verify
+# 部署验证
 
-## Operation
+## 操作
 
-Use operation `verify` for one deployment and environment.
+针对一次部署和一个环境使用操作 `verify`。
 
 ```text
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py verify \
@@ -16,28 +16,28 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py v
   --deployment-id <deployment-id> --release-manifest <reference>
 ```
 
-Read `.agents/skills/infrastructure/external-adapter/SKILL.md` and use only adapter-defined flags. Do not replace unavailable observations with expected values.
+阅读 `.agents/skills/infrastructure/external-adapter/SKILL.md`，只使用适配器定义的参数。不得用预期值替代不可用的观测结果。
 
-## Required inputs and evidence
+## 必需输入与证据
 
-- Work Item, Release Manifest, service, environment, deployment/run ID, Source Commit, and expected immutable Digest.
-- Environment-specific required checks from `.agents/policies/environment-gates.md`.
-- Real endpoints/provider references, scenario expectations, observation window, and prior deployment evidence.
-- For cross-service checks, all affected service Digests and rollout state.
+- Work Item、Release Manifest、服务、环境、部署/运行 ID、源 Commit 和预期不可变 Digest。
+- `.agents/policies/environment-gates.md` 定义的环境专属必需检查。
+- 真实端点/提供方引用、场景预期、观测窗口和先前部署证据。
+- 对于跨服务检查，提供所有受影响服务的 Digest 和发布状态。
 
-## Safety prerequisites
+## 安全前置条件
 
-- Confirm the deployed/observed Digest equals the Manifest Digest before evaluating behavior.
-- Execute every applicable required check; justify `NOT_APPLICABLE` with reason and approval/evidence where relevant.
-- Protect secrets and sensitive production data in evidence.
+- 评估行为之前，确认部署/观测到的 Digest 等于 Manifest Digest。
+- 执行每项适用的必需检查；使用 `NOT_APPLICABLE` 时必须给出理由，并在相关情况下提供批准/证据。
+- 保护证据中的 Secret 和敏感生产数据。
 
-## Output data and evidence
+## 输出数据与证据
 
-Return aggregate status, environment, service/deployment, expected and observed Digests, observation window, and each check's name, result, timestamp, provider run/query ID or URL, measurements, and sanitized evidence.
+返回汇总状态、环境、服务/部署、预期和观测到的 Digest、观测窗口，以及每项检查的名称、结果、时间戳、提供方运行/查询 ID 或 URL、测量值和已脱敏证据。
 
-## Gate and failure
+## 门禁与失败处理
 
-- Return `PASS` only when every applicable required real check passed and the observed Digest matches.
-- Return `FAIL` for a real failed check, `BLOCKED` for pending/missing/mismatched evidence, and `NOT_CONFIGURED` when required provider access is absent.
-- `FAIL` enters Troubleshooting; `BLOCKED` and `NOT_CONFIGURED` stop promotion. Deployment success alone is never verification PASS.
-- Preserve the Stub JSON and exit code as evidence. It may return `NOT_CONFIGURED`, `BLOCKED`, or input-validation `FAIL`; it never returns PASS or real verification evidence.
+- 只有每项适用的必需真实检查均已通过，且观测到的 Digest 匹配时，才返回 `PASS`。
+- 真实检查失败时返回 `FAIL`，证据待定/缺失/不匹配时返回 `BLOCKED`，必需的提供方不可访问时返回 `NOT_CONFIGURED`。
+- `FAIL` 进入 Troubleshooting；`BLOCKED` 和 `NOT_CONFIGURED` 停止推进。仅部署成功绝不等于验证 PASS。
+- 将 Stub JSON 和退出码作为证据保留。它可以返回 `NOT_CONFIGURED`、`BLOCKED` 或输入校验 `FAIL`；绝不返回 PASS 或真实验证证据。

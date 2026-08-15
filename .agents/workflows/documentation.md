@@ -1,40 +1,40 @@
-# Documentation Workflow
+# 文档维护工作流（Documentation Workflow）
 
-## Contract
+## 契约
 
-| Field | Value |
+| 字段 | 内容 |
 |---|---|
-| Inputs | Documentation intent/impact, Work Item/Issue/Plan/Diff, code/test evidence, existing documents, and accepted decisions |
-| Roles | Documenter; Analyst/Developer/Tester/Reviewer may wear the role |
-| Policies | Documentation as canonical router; Decision-Making for conflicts |
-| Templates | Existing canonical document; ADR/Postmortem/Work Item template only when that document type applies |
-| Outputs | Search evidence, canonical path, update/link/create result, changed paths, consistency result, and decision request |
+| 输入 | 文档意图或影响、Work Item/Issue/Plan/差异（Diff）、代码和测试证据、现有文档及已接受的决策 |
+| 角色 | 文档维护者（Documenter）；分析者、开发者、测试者或评审者也可承担该角色 |
+| 策略 | 文档策略（Documentation）是唯一路由依据；冲突按决策策略（Decision-Making）处理 |
+| 模板 | 现有规范文档；只有在对应文档类型适用时才使用 ADR/Postmortem/Work Item 模板 |
+| 输出 | 搜索证据、规范路径、更新/链接/创建结果、变更路径、一致性结果和决策请求 |
 
-## Trigger
+## 触发条件
 
-The user asks to record, preserve, document, or update project knowledge, or another Workflow discovers documentation impact.
+当用户要求记录、沉淀、编写或更新项目知识，或其他 Workflow 发现文档影响时触发。
 
-## Flow
+## 流程
 
 ```text
-Classify Content
-→ Find Existing Source of Truth
-→ Prefer Updating Existing Document
-→ Update
-→ Check Related Documents
-→ Consistency Review
+内容分类
+→ 查找现有唯一事实源
+→ 优先更新现有文档
+→ 更新
+→ 检查关联文档
+→ 一致性审查
 → Commit
 ```
 
-1. Use `policies/documentation.md` as the sole routing authority and run `documentation/find-document` before creating a file.
-2. Classify the result as `UPDATE`, `CREATE`, `LINK`, `NO_CHANGE`, or `CONFLICT`.
-3. Use `documentation/maintain-docs`, then run the read-only `documentation/consistency-check`.
-4. Record searched scope, canonical path, changed paths, evidence, and check result.
+1. 将 `policies/documentation.md` 作为唯一路由依据，创建文件前必须运行 `documentation/find-document`。
+2. 将结果分类为 `UPDATE`、`CREATE`、`LINK`、`NO_CHANGE` 或 `CONFLICT`。
+3. 使用 `documentation/maintain-docs`，然后运行只读的 `documentation/consistency-check`。
+4. 记录已搜索范围、规范路径、变更路径、证据和检查结果。
 
-## Gate
+## 门禁（Gate）
 
-Pass only when routing is correct, no duplicate body exists, links and related facts are consistent, and no conflict remains. `NOT_APPLICABLE` requires a reason and checked scope.
+仅当路由正确、不存在重复正文、链接及关联事实一致，且没有未解决冲突时才能通过。`NOT_APPLICABLE` 必须记录理由和已检查范围。
 
-## Failure
+## 失败处理
 
-Ordinary drift returns to maintenance. A product, architecture, Contract, ownership, or unresolved Source-of-Truth conflict enters `ASK_HUMAN`; consistency-check failure must be repaired and rerun before Commit.
+普通文档漂移返回维护步骤。产品、架构、契约（Contract）、归属或未解决的唯一事实源冲突进入 `ASK_HUMAN`；一致性检查失败必须在 Commit 前修复并重新运行。

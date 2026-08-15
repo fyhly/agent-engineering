@@ -1,34 +1,34 @@
-# Plan: <issue-id> — <service>
+# Plan：<issue-id> — <service>
 
-- Issue: `../issues/<issue-id>-<service>.md`
-- Parent Work Item: `<work-item-id>`
-- Status: `DRAFT`
+- Issue：`../issues/<issue-id>-<service>.md`
+- 父 Work Item：`<work-item-id>`
+- 状态：`DRAFT`
 
-## Context and Existing Architecture
+## 背景与现有架构
 
-## Scope / Non-goals
+## 范围/非目标
 
-## Technical Approach
+## 技术方案
 
-## Affected Modules
+## 受影响模块
 
-## API / Event / Database Changes
+## API/Event/数据库变更
 
-## Implementation Steps
+## 实施步骤
 
-## Error Handling
+## 错误处理
 
-## Test Plan
+## 测试方案
 
-| Level | Scenario | Expected evidence |
+| 层级 | 场景 | 预期证据 |
 |---|---|---|
 
-## Migration / Compatibility
+## 迁移/兼容性
 
-## Rollout / Rollback
+## 发布推进/回滚
 
-## Risks and Related ADR
+## 风险与相关 ADR
 
-## Definition of Done
+## 完成定义
 
-- [ ] Acceptance Criteria and applicable Policy gates pass.
+- [ ] 验收标准和适用 Policy Gate 均已通过。
