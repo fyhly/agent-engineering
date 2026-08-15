@@ -58,15 +58,19 @@ REQUIRED_FIELDS = {
     "deploy": (
         "service",
         "work_item",
+        "commit",
         "environment",
         "artifact_digest",
         "release_manifest",
     ),
     "verify": (
         "service",
+        "work_item",
+        "commit",
         "environment",
         "artifact_digest",
         "deployment_id",
+        "release_manifest",
     ),
     "rollback": (
         "service",

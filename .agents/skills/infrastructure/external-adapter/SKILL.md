@@ -28,8 +28,8 @@ python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py \
 | `pr-create` | repository, work-item, issue, head, base, full commit | `local-gate`, `self-review` |
 | `ci-status` | repository, full commit, pr-id | 无 |
 | `artifact-build` | repository, service, default-branch, full commit | `merged`, `ci-pass`, `review-pass` |
-| `deploy` | service, work-item, environment, Artifact Digest, release-manifest | `artifact-recorded`；Daily 还需 `local-gate`；Staging 还需 `daily-gate`；Production 还需 `staging-gate` 和 approval-id |
-| `verify` | service, environment, Artifact Digest, deployment-id | 无 |
+| `deploy` | service, work-item, full commit, environment, Artifact Digest, release-manifest | `artifact-recorded`；Daily 还需 `local-gate`；Staging 还需 `daily-gate`；Production 还需 `staging-gate` 和 approval-id |
+| `verify` | service, work-item, full commit, environment, Artifact Digest, deployment-id, release-manifest | 无 |
 | `rollback` | service, environment, Artifact Digest, deployment-id, release-manifest, reason | `rollback-plan`；Production 还需 `rollback-authorized` 和 approval-id |
 | `production-check` | service, `production`, Artifact Digest, deployment-id, release-manifest, approval-id | `production-deploy`, `staging-gate` |
 | `log-query` / `metrics-query` | service, environment, query, start-time, end-time | 无 |

@@ -12,7 +12,8 @@ description: 使用真实提供方证据，按 Daily、Staging 或 Production �
 ```text
 python3 .agents/skills/infrastructure/external-adapter/scripts/adapter_stub.py verify \
   --provider <provider> --service <service> --work-item <work-item> \
-  --environment <daily|staging|production> --artifact-digest <sha256-digest> \
+  --commit <merged-source-commit> --environment <daily|staging|production> \
+  --artifact-digest <sha256-digest> \
   --deployment-id <deployment-id> --release-manifest <reference>
 ```
 

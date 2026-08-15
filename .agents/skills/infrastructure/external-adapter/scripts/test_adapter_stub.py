@@ -32,13 +32,15 @@ COMPLETE_REQUESTS = {
     ],
     "deploy": [
         "--provider", "delivery", "--service", "service", "--work-item", "REQ-001",
+        "--commit", COMMIT,
         "--environment", "daily", "--artifact-digest", DIGEST,
         "--release-manifest", "release/manifest.yaml", "--evidence", "artifact-recorded=ART-1",
         "--evidence", "local-gate=LOCAL-1",
     ],
     "verify": [
-        "--provider", "delivery", "--service", "service", "--environment", "staging",
-        "--artifact-digest", DIGEST, "--deployment-id", "DEPLOY-1",
+        "--provider", "delivery", "--service", "service", "--work-item", "REQ-001",
+        "--commit", COMMIT, "--environment", "staging", "--artifact-digest", DIGEST,
+        "--deployment-id", "DEPLOY-1", "--release-manifest", "release/manifest.yaml",
     ],
     "rollback": [
         "--provider", "delivery", "--service", "service", "--environment", "staging",
@@ -150,7 +152,7 @@ class AdapterStubTest(unittest.TestCase):
     def test_production_deploy_requires_digest_gate_and_approval(self):
         arguments = [
             "--provider", "delivery", "--service", "service", "--work-item", "REQ-001",
-            "--environment", "production", "--artifact-digest", DIGEST,
+            "--commit", COMMIT, "--environment", "production", "--artifact-digest", DIGEST,
             "--release-manifest", "release/manifest.yaml", "--evidence", "artifact-recorded=ART-1",
         ]
         completed, result = self.run_stub("deploy", arguments)
@@ -173,6 +175,22 @@ class AdapterStubTest(unittest.TestCase):
         completed, result = self.run_stub("deploy", invalid)
         self.assertEqual(2, completed.returncode)
         self.assertEqual("INVALID_FORMAT", result["code"])
+
+    def test_delivery_operations_require_release_identity(self):
+        required_flags = {
+            "deploy": ("--commit",),
+            "verify": ("--work-item", "--commit", "--release-manifest"),
+        }
+        for operation, flags in required_flags.items():
+            for flag in flags:
+                with self.subTest(operation=operation, missing=flag):
+                    arguments = COMPLETE_REQUESTS[operation]
+                    index = arguments.index(flag)
+                    incomplete = arguments[:index] + arguments[index + 2:]
+                    completed, result = self.run_stub(operation, incomplete)
+                    self.assertEqual(21, completed.returncode)
+                    self.assertEqual("BLOCKED", result["status"])
+                    self.assertIn(flag, result["data"]["missing"])
 
     def test_gate_evidence_and_database_authorization_are_required(self):
         cases = (
