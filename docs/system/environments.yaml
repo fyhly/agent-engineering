@@ -9,14 +9,22 @@ environments:
     purpose: "开发、构建、Lint、Unit Test、Service Integration Test 和本地验证"
     connection_status: NOT_CONFIGURED
     gate_policy: .agents/policies/environment-gates.md
+    known_targets:
+      man-claw-client: "http://localhost:3017/"
+      man-claw-server-health: "http://localhost:8000/api/health"
+      manbot-health: "http://localhost:9000/api/business/health"
   daily:
     purpose: "多服务联调、Contract Test、Integration Test 和 Requirement Scenario Test"
     connection_status: NOT_CONFIGURED
     gate_policy: .agents/policies/environment-gates.md
+    known_targets:
+      man-claw-client: "https://manclaw.alibaba.net/#/"
   staging:
     purpose: "近生产部署、Smoke、E2E、Regression、Compatibility 和回滚验证"
     connection_status: NOT_CONFIGURED
     gate_policy: .agents/policies/environment-gates.md
+    known_targets:
+      man-claw-client: "https://pre-manclaw.alibaba-inc.com/#/"
   production:
     purpose: "经人工批准后的生产部署与生产验证"
     connection_status: NOT_CONFIGURED

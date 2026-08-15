@@ -19,6 +19,7 @@
 - 服务新增、移除、改名、边界或依赖变化时，在对应工作项中同步更新相关文件。
 - `services.yaml` 与 `dependencies.yaml` 使用稳定的服务标识；详细实现留在服务仓库。
 - 环境未接入时保持 `connection_status: NOT_CONFIGURED`，不得据此宣称部署或验证成功。
+- `environments.yaml` 的 `known_targets` 只记录仓库明确声明的目标映射，不代表当前 Workspace 已连通该环境或具备部署、验证权限。
 - 领域文档链接服务和架构决策记录，不复制服务说明、实施项、计划或事故正文。
 
 ## YAML 约定
