@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+
+/repos/*
+!/repos/README.md
+
+/worktrees/*
+!/worktrees/README.md
